@@ -1,5 +1,5 @@
 /* =========================================================
-   NACON WIRED COMPACT CAMO - MÁXIMA ESPECIFICIDAD (#gamepad-0)
+   NACON WIRED COMPACT CAMO - SILUETA EXACTA L1/L2/R1/R2
    ========================================================= */
 
 #gamepad-0.controller,
@@ -27,45 +27,67 @@
     display: none;
 }
 
-/* GATILLOS (L2 / R2) */
+/* GATILLOS (L2 / R2) - Recortados a la silueta exacta del SVG */
 #gamepad-0 .triggers {
     position: absolute;
-    width: 604px;
-    height: 94px;
+    width: 605px;
+    height: 98px;
     top: 1px;
-    left: 101px;
+    left: 100px;
 }
 #gamepad-0 .trigger {
-    width: 103px;
-    height: 93px;
-    background: #1da1f2 !important;
-    border-radius: 50px 50px 8px 8px;
-    box-shadow: 0 0 16px #1da1f2;
+    width: 105px;
+    height: 98px;
+    background: rgba(29, 161, 242, 0.78) !important;
     opacity: 0;
 }
-#gamepad-0 .trigger.left { float: left; }
-#gamepad-0 .trigger.right { float: right; }
+#gamepad-0 .trigger.left {
+    float: left;
+    clip-path: polygon(
+        1% 96%, 6% 45%, 14% 16%, 24% 3%, 35% 0%,
+        52% 0%, 64% 4%, 74% 17%, 85% 46%, 98% 99%,
+        67% 94%, 34% 94%
+    );
+}
+#gamepad-0 .trigger.right {
+    float: right;
+    clip-path: polygon(
+        99% 96%, 94% 45%, 86% 16%, 76% 3%, 65% 0%,
+        48% 0%, 36% 4%, 26% 17%, 15% 46%, 2% 99%,
+        33% 94%, 66% 94%
+    );
+}
 
-/* BUMPERS (L1 / R1) */
+/* BUMPERS (L1 / R1) - Recortados a la silueta exacta del SVG */
 #gamepad-0 .bumpers {
     position: absolute;
-    width: 607px;
-    height: 37px;
-    top: 105px;
+    width: 608px;
+    height: 44px;
+    top: 101px;
     left: 99px;
 }
 #gamepad-0 .bumper {
-    width: 106px;
-    height: 30px;
-    background: #ffffff !important;
-    border-radius: 28px 28px 8px 8px;
-    box-shadow: 0 0 15px #1da1f2;
+    width: 107px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.85) !important;
     opacity: 0;
     transition: opacity 0.05s;
 }
-#gamepad-0 .bumper.pressed { opacity: 0.85; }
-#gamepad-0 .bumper.left { float: left; }
-#gamepad-0 .bumper.right { float: right; }
+#gamepad-0 .bumper.pressed { opacity: 1; }
+#gamepad-0 .bumper.left {
+    float: left;
+    clip-path: polygon(
+        0% 62%, 14% 32%, 34% 13%, 58% 4%, 82% 7%,
+        100% 28%, 98% 56%, 50% 80%, 0% 100%
+    );
+}
+#gamepad-0 .bumper.right {
+    float: right;
+    clip-path: polygon(
+        100% 62%, 86% 32%, 66% 13%, 42% 4%, 18% 7%,
+        0% 28%, 2% 56%, 50% 80%, 100% 100%
+    );
+}
 
 /* SHARE Y OPTIONS */
 #gamepad-0 .arrows {
