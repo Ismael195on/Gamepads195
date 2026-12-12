@@ -27,38 +27,38 @@
     display: none;
 }
 
-/* GATILLOS (L2 / R2) - Recortados a la silueta exacta del SVG */
+/* GATILLOS (L2 / R2) - Cobertura completa sin hueco negro */
 #gamepad-0 .triggers {
     position: absolute;
-    width: 605px;
-    height: 98px;
+    width: 604px;
+    height: 97px;
     top: 1px;
-    left: 100px;
+    left: 101px;
 }
 #gamepad-0 .trigger {
-    width: 105px;
-    height: 98px;
-    background: rgba(29, 161, 242, 0.78) !important;
+    width: 104px;
+    height: 97px;
+    background: rgba(29, 161, 242, 0.82) !important;
     opacity: 0;
 }
 #gamepad-0 .trigger.left {
     float: left;
     clip-path: polygon(
-        1% 96%, 6% 45%, 14% 16%, 24% 3%, 35% 0%,
-        52% 0%, 64% 4%, 74% 17%, 85% 46%, 98% 99%,
-        67% 94%, 34% 94%
+        0% 96%, 4% 45%, 12% 15%, 24% 2%, 38% 0%,
+        60% 0%, 74% 5%, 86% 20%, 95% 50%, 100% 99%,
+        68% 94%, 34% 94%
     );
 }
 #gamepad-0 .trigger.right {
     float: right;
     clip-path: polygon(
-        99% 96%, 94% 45%, 86% 16%, 76% 3%, 65% 0%,
-        48% 0%, 36% 4%, 26% 17%, 15% 46%, 2% 99%,
-        33% 94%, 66% 94%
+        100% 96%, 96% 45%, 88% 15%, 76% 2%, 62% 0%,
+        40% 0%, 26% 5%, 14% 20%, 5% 50%, 0% 99%,
+        32% 94%, 66% 94%
     );
 }
 
-/* BUMPERS (L1 / R1) - Recortados a la silueta exacta del SVG */
+/* BUMPERS (L1 / R1) */
 #gamepad-0 .bumpers {
     position: absolute;
     width: 608px;
