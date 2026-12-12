@@ -1,34 +1,39 @@
-﻿/* =========================================================
+/* =========================================================
    CUSTOM SKIN: NACON WIRED COMPACT CONTROLLER (CAMO GREEN)
    Para Gamepad Viewer (https://gamepadviewer.com/)
    ========================================================= */
 
 .controller.custom {
-    background: url(URL_DE_TU_BASE_SIN_BOTONES.png) no-repeat center;
+    /* Mientras no subas tu imagen PNG, se mostrará una silueta verde camuflaje */
+    background: url(URL_DE_TU_BASE_SIN_BOTONES.png) no-repeat center,
+                linear-gradient(135deg, #3b4d3b 0%, #5c705c 45%, #262b26 100%);
     background-size: contain;
-    height: 600px;
-    width: 800px;
+    border: 3px solid #1f241f;
+    border-radius: 90px 90px 140px 140px;
+    height: 440px;
+    width: 720px;
     position: relative;
+    margin: 60px auto 0 auto; /* Baja el mando para que no se corte arriba */
 }
 
 .custom.disconnected {
-    background: url(URL_DE_TU_BASE_DESCONECTADO.png) no-repeat center;
-    opacity: 0.5;
+    opacity: 0.4;
 }
 .custom.disconnected div {
     display: none;
 }
 
+/* GATILLOS L2 / R2 */
 .custom .triggers {
-    width: 550px;
-    height: 60px;
+    width: 520px;
+    height: 45px;
     position: absolute;
-    left: 125px;
-    top: 25px;
+    left: 100px;
+    top: -35px;
 }
 .custom .trigger {
     width: 85px;
-    height: 60px;
+    height: 45px;
     background: #3897f0;
     border-radius: 15px 15px 0 0;
     opacity: 0;
@@ -36,40 +41,40 @@
 .custom .trigger.left { float: left; }
 .custom .trigger.right { float: right; }
 
+/* BOTONES SUPERIORES L1 / R1 */
 .custom .bumpers {
     position: absolute;
-    width: 560px;
-    height: 25px;
-    left: 120px;
-    top: 85px;
+    width: 530px;
+    height: 20px;
+    left: 95px;
+    top: -12px;
 }
 .custom .bumper {
     width: 95px;
-    height: 25px;
+    height: 20px;
     background: #3897f0;
     border-radius: 8px;
     opacity: 0;
     transition: opacity 0.05s;
 }
-.custom .bumper.pressed {
-    opacity: 0.85;
-}
+.custom .bumper.pressed { opacity: 0.85; }
 .custom .bumper.left { float: left; }
 .custom .bumper.right { float: right; }
 
+/* SHARE Y OPTIONS */
 .custom .arrows {
     position: absolute;
-    width: 310px;
-    height: 30px;
-    top: 135px;
-    left: 245px;
+    width: 290px;
+    height: 28px;
+    top: 45px;
+    left: 215px;
 }
 .custom .back, .custom .start {
     background: #1a1a1a;
-    border: 2px solid #444;
+    border: 2px solid #555;
     border-radius: 10px;
     width: 14px;
-    height: 28px;
+    height: 26px;
 }
 .custom .back.pressed, .custom .start.pressed {
     background: #3897f0;
@@ -79,48 +84,81 @@
 .custom .back { float: left; }
 .custom .start { float: right; }
 
+/* PANEL TÁCTIL */
+.custom .touchpad {
+    position: absolute;
+    width: 220px;
+    height: 110px;
+    top: 30px;
+    left: 250px;
+    background: #141414;
+    border: 2px solid #2b2b2b;
+    border-radius: 8px;
+}
+.custom .touchpad.pressed {
+    background: #23496d;
+    border-color: #3897f0;
+}
+
+/* BOTÓN PS CENTRAL */
+.custom .meta {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    top: 165px;
+    left: 343px;
+    background: #141414;
+    border: 2px solid #555;
+    border-radius: 50%;
+}
+.custom .meta.pressed {
+    background: #3897f0;
+    box-shadow: 0 0 10px #3897f0;
+}
+
+/* BOTONES DE ACCIÓN (Triángulo, Círculo, Equis, Cuadrado) */
 .custom .abxy {
     position: absolute;
-    width: 165px;
-    height: 165px;
-    top: 155px;
-    left: 525px;
+    width: 155px;
+    height: 155px;
+    top: 65px;
+    left: 495px;
 }
 .custom .button {
     position: absolute;
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
+    background: #141414;
     box-sizing: border-box;
     transition: transform 0.05s, background 0.05s;
 }
 .custom .button.pressed {
     transform: scale(0.9);
-    background: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.75);
     box-shadow: 0 0 12px #ffffff;
 }
+.custom .a { top: 105px; left: 54px; border: 3px solid #7cb2e8; } /* X */
+.custom .b { top: 52px; right: 0px; border: 3px solid #e87c8a; }  /* O */
+.custom .x { top: 52px; left: 0px; border: 3px solid #d58ce8; }   /* Cuadrado */
+.custom .y { top: 0px; left: 54px; border: 3px solid #63d4b4; }   /* Triángulo */
 
-.custom .a { top: 110px; left: 58px; border: 2px solid #7cb2e8; }
-.custom .b { top: 55px; right: 0px; border: 2px solid #e87c8a; }
-.custom .x { top: 55px; left: 0px; border: 2px solid #d58ce8; }
-.custom .y { top: 0px; left: 58px; border: 2px solid #63d4b4; }
-
+/* JOYSTICKS ANALÓGICOS L3 / R3 */
 .custom .sticks {
     position: absolute;
-    width: 315px;
-    height: 95px;
-    top: 265px;
-    left: 242px;
+    width: 300px;
+    height: 90px;
+    top: 185px;
+    left: 210px;
 }
 .custom .stick {
     position: absolute;
     background: url(URL_DE_TU_JOYSTICK.png) no-repeat center;
-    background-color: #1c1c1c;
-    border: 3px solid #2e2e2e;
+    background-color: #181818;
+    border: 3px solid #333;
     border-radius: 50%;
-    height: 85px;
-    width: 85px;
+    height: 82px;
+    width: 82px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.6);
 }
 .custom .stick.pressed {
@@ -130,49 +168,24 @@
 .custom .stick.left { top: 0; left: 0; }
 .custom .stick.right { top: 0; right: 0; }
 
+/* CRUCETA / D-PAD */
 .custom .dpad {
     position: absolute;
-    width: 120px;
-    height: 120px;
-    top: 165px;
-    left: 135px;
+    width: 116px;
+    height: 116px;
+    top: 85px;
+    left: 85px;
 }
 .custom .face {
     position: absolute;
     background: #141414;
-    opacity: 0;
+    border: 1px solid #2c2c2c;
 }
 .custom .face.pressed {
-    opacity: 0.85;
     background: #3897f0;
     box-shadow: 0 0 10px #3897f0;
 }
-.custom .face.up { width: 34px; height: 40px; left: 43px; top: 0; border-radius: 6px 6px 0 0; }
-.custom .face.down { width: 34px; height: 40px; left: 43px; bottom: 0; border-radius: 0 0 6px 6px; }
-.custom .face.left { width: 40px; height: 34px; top: 43px; left: 0; border-radius: 6px 0 0 6px; }
-.custom .face.right { width: 40px; height: 34px; top: 43px; right: 0; border-radius: 0 6px 6px 0; }
-
-.custom .touchpad {
-    position: absolute;
-    width: 225px;
-    height: 115px;
-    top: 120px;
-    left: 287px;
-    border-radius: 8px;
-}
-.custom .touchpad.pressed {
-    background: rgba(56, 151, 240, 0.35);
-}
-
-.custom .meta {
-    position: absolute;
-    width: 36px;
-    height: 36px;
-    top: 255px;
-    left: 382px;
-    border-radius: 50%;
-}
-.custom .meta.pressed {
-    background: rgba(56, 151, 240, 0.7);
-    box-shadow: 0 0 10px #3897f0;
-}
+.custom .face.up { width: 34px; height: 40px; left: 41px; top: 0; border-radius: 6px 6px 0 0; }
+.custom .face.down { width: 34px; height: 40px; left: 41px; bottom: 0; border-radius: 0 0 6px 6px; }
+.custom .face.left { width: 40px; height: 34px; top: 41px; left: 0; border-radius: 6px 0 0 6px; }
+.custom .face.right { width: 40px; height: 34px; top: 41px; right: 0; border-radius: 0 6px 6px 0; }
