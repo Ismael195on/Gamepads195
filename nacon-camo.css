@@ -1,22 +1,22 @@
-﻿/* =========================================================
-   NACON WIRED COMPACT CAMO - ENCUADRE CORREGIDO (1200x950)
+/* =========================================================
+   NACON WIRED COMPACT CAMO - SIN BOM Y CENTRADO GAMEPADVIEWER
    ========================================================= */
 
-body, html {
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-}
-
+.controller,
 .controller.custom,
 .controller.ds4 {
-    background: url('https://raw.githubusercontent.com/Ismael195on/PS4-Nacon-CSS-Gamepad/main/nacon-base.svg?v=15') no-repeat center center !important;
+    background-image: url('https://raw.githubusercontent.com/Ismael195on/PS4-Nacon-CSS-Gamepad/main/nacon-base.svg?v=20') !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
     background-size: 1200px 950px !important;
     width: 1200px !important;
     height: 950px !important;
-    position: relative !important;
-    margin: 20px auto 0 auto !important;
-    transform: none !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    margin: 0 !important;
+    transform: translate(-50%, -50%) scale(0.62) !important;
+    transform-origin: center center !important;
 }
 
 .custom.disconnected,
