@@ -1,178 +1,230 @@
 ﻿/* =========================================================
-   CUSTOM SKIN: NACON WIRED COMPACT CONTROLLER (CAMO GREEN)
-   Para Gamepad Viewer (https://gamepadviewer.com/)
+   NACON WIRED COMPACT CAMO - VERSIÓN FINAL (1200x950)
    ========================================================= */
 
-.controller.custom {
-    background: url(URL_DE_TU_BASE_SIN_BOTONES.png) no-repeat center;
-    background-size: contain;
-    height: 600px;
-    width: 800px;
-    position: relative;
+.controller.custom,
+.controller.ds4 {
+    background: url('https://raw.githubusercontent.com/Ismael195on/PS4-Nacon-CSS-Gamepad/main/nacon-base.svg?v=13') no-repeat center !important;
+    width: 1200px !important;
+    height: 950px !important;
+    position: relative !important;
+    margin: 0 auto !important;
+    transform: scale(0.65) !important;
+    transform-origin: top center !important;
 }
 
-.custom.disconnected {
-    background: url(URL_DE_TU_BASE_DESCONECTADO.png) no-repeat center;
-    opacity: 0.5;
+.custom.disconnected,
+.ds4.disconnected {
+    opacity: 0.35;
+    filter: grayscale(85%);
 }
-.custom.disconnected div {
+.custom.disconnected div,
+.ds4.disconnected div {
     display: none;
 }
 
-.custom .triggers {
-    width: 550px;
-    height: 60px;
+/* GATILLOS (L2 / R2) */
+.custom .triggers, .ds4 .triggers {
     position: absolute;
-    left: 125px;
-    top: 25px;
+    width: 900px;
+    height: 140px;
+    top: 2px;
+    left: 150px;
 }
-.custom .trigger {
-    width: 85px;
-    height: 60px;
-    background: #3897f0;
-    border-radius: 15px 15px 0 0;
+.custom .trigger, .ds4 .trigger {
+    width: 154px;
+    height: 138px;
+    background: #1da1f2 !important;
+    border-radius: 75px 75px 12px 12px;
+    box-shadow: 0 0 22px #1da1f2;
     opacity: 0;
 }
-.custom .trigger.left { float: left; }
-.custom .trigger.right { float: right; }
+.custom .trigger.left, .ds4 .trigger.left { float: left; }
+.custom .trigger.right, .ds4 .trigger.right { float: right; }
 
-.custom .bumpers {
+/* BUMPERS (L1 / R1) */
+.custom .bumpers, .ds4 .bumpers {
     position: absolute;
-    width: 560px;
-    height: 25px;
-    left: 120px;
-    top: 85px;
+    width: 904px;
+    height: 55px;
+    top: 156px;
+    left: 148px;
 }
-.custom .bumper {
-    width: 95px;
-    height: 25px;
-    background: #3897f0;
-    border-radius: 8px;
+.custom .bumper, .ds4 .bumper {
+    width: 158px;
+    height: 44px;
+    background: #ffffff !important;
+    border-radius: 40px 40px 10px 10px;
+    box-shadow: 0 0 20px #1da1f2;
     opacity: 0;
     transition: opacity 0.05s;
 }
-.custom .bumper.pressed {
-    opacity: 0.85;
-}
-.custom .bumper.left { float: left; }
-.custom .bumper.right { float: right; }
+.custom .bumper.pressed, .ds4 .bumper.pressed { opacity: 0.85; }
+.custom .bumper.left, .ds4 .bumper.left { float: left; }
+.custom .bumper.right, .ds4 .bumper.right { float: right; }
 
-.custom .arrows {
+/* SHARE Y OPTIONS ENDEREZADOS */
+.custom .arrows, .ds4 .arrows {
     position: absolute;
-    width: 310px;
-    height: 30px;
-    top: 135px;
-    left: 245px;
+    width: 548px;
+    height: 54px;
+    top: 232px;
+    left: 326px;
 }
-.custom .back, .custom .start {
-    background: #1a1a1a;
-    border: 2px solid #444;
-    border-radius: 10px;
-    width: 14px;
-    height: 28px;
+.custom .back, .custom .start,
+.ds4 .back, .ds4 .start {
+    width: 30px;
+    height: 54px;
+    border-radius: 15px;
+    background: transparent !important;
 }
-.custom .back.pressed, .custom .start.pressed {
-    background: #3897f0;
-    border-color: #fff;
-    transform: scale(0.92);
+.custom .back.pressed, .custom .start.pressed,
+.ds4 .back.pressed, .ds4 .start.pressed {
+    background: #1da1f2 !important;
+    box-shadow: 0 0 18px #1da1f2;
 }
-.custom .back { float: left; }
-.custom .start { float: right; }
+.custom .back, .ds4 .back { float: left; }
+.custom .start, .ds4 .start { float: right; }
 
-.custom .abxy {
+/* JOYSTICKS L3 / R3 */
+.custom .sticks, .ds4 .sticks {
     position: absolute;
-    width: 165px;
-    height: 165px;
-    top: 155px;
-    left: 525px;
+    width: 540px;
+    height: 140px;
+    top: 496px !important;
+    left: 330px !important;
+    margin: 0 !important;
 }
-.custom .button {
+.custom .stick, .ds4 .stick {
     position: absolute;
-    width: 48px;
-    height: 48px;
+    width: 140px;
+    height: 140px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
+    border: 5px solid #2b2f35;
     box-sizing: border-box;
-    transition: transform 0.05s, background 0.05s;
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.85), inset 0 3px 6px rgba(255, 255, 255, 0.14);
 }
-.custom .button.pressed {
-    transform: scale(0.9);
-    background: rgba(255, 255, 255, 0.6);
-    box-shadow: 0 0 12px #ffffff;
+.custom .stick.left, .ds4 .stick.left {
+    top: 0;
+    left: 0;
+    background:
+        radial-gradient(circle, #2a2d32 2.2px, transparent 3px) 0 0 / 10px 10px,
+        radial-gradient(circle at 35% 35%, #2f3339 0%, #16181b 70%, #0e0f11 100%) !important;
 }
-
-.custom .a { top: 110px; left: 58px; border: 2px solid #7cb2e8; }
-.custom .b { top: 55px; right: 0px; border: 2px solid #e87c8a; }
-.custom .x { top: 55px; left: 0px; border: 2px solid #d58ce8; }
-.custom .y { top: 0px; left: 58px; border: 2px solid #63d4b4; }
-
-.custom .sticks {
+.custom .stick.right, .ds4 .stick.right {
+    top: 0;
+    right: 0;
+    left: auto;
+    background: radial-gradient(circle at 35% 35%, #34383f 0%, #191b1e 65%, #0e0f11 100%) !important;
+}
+.custom .stick::after, .ds4 .stick::after {
+    content: "";
     position: absolute;
-    width: 315px;
-    height: 95px;
-    top: 265px;
-    left: 242px;
-}
-.custom .stick {
-    position: absolute;
-    background: url(URL_DE_TU_JOYSTICK.png) no-repeat center;
-    background-color: #1c1c1c;
-    border: 3px solid #2e2e2e;
+    top: 18px;
+    left: 18px;
+    width: 94px;
+    height: 94px;
     border-radius: 50%;
-    height: 85px;
-    width: 85px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.6);
+    border: 3px solid #353940;
+    box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.85);
 }
-.custom .stick.pressed {
-    border-color: #3897f0;
-    box-shadow: 0 0 12px #3897f0;
+.custom .stick.pressed, .ds4 .stick.pressed {
+    border-color: #1da1f2;
+    box-shadow: 0 0 26px #1da1f2;
 }
-.custom .stick.left { top: 0; left: 0; }
-.custom .stick.right { top: 0; right: 0; }
 
-.custom .dpad {
+/* CRUCETA / D-PAD */
+.custom .dpad, .ds4 .dpad {
     position: absolute;
-    width: 120px;
-    height: 120px;
-    top: 165px;
-    left: 135px;
+    width: 208px;
+    height: 208px;
+    top: 278px;
+    left: 122px;
 }
-.custom .face {
+.custom .face, .ds4 .face {
     position: absolute;
-    background: #141414;
+    background: #1da1f2 !important;
+    box-shadow: 0 0 20px #1da1f2;
     opacity: 0;
 }
-.custom .face.pressed {
-    opacity: 0.85;
-    background: #3897f0;
-    box-shadow: 0 0 10px #3897f0;
+.custom .face.pressed, .ds4 .face.pressed { opacity: 0.9; }
+.custom .face.up, .ds4 .face.up {
+    width: 66px;
+    height: 72px;
+    top: 4px;
+    left: 71px;
+    border-radius: 10px 10px 0 0;
 }
-.custom .face.up { width: 34px; height: 40px; left: 43px; top: 0; border-radius: 6px 6px 0 0; }
-.custom .face.down { width: 34px; height: 40px; left: 43px; bottom: 0; border-radius: 0 0 6px 6px; }
-.custom .face.left { width: 40px; height: 34px; top: 43px; left: 0; border-radius: 6px 0 0 6px; }
-.custom .face.right { width: 40px; height: 34px; top: 43px; right: 0; border-radius: 0 6px 6px 0; }
+.custom .face.down, .ds4 .face.down {
+    width: 66px;
+    height: 72px;
+    left: 71px;
+    bottom: 4px;
+    border-radius: 0 0 10px 10px;
+}
+.custom .face.left, .ds4 .face.left {
+    width: 72px;
+    height: 66px;
+    top: 71px;
+    left: 4px;
+    border-radius: 10px 0 0 10px;
+}
+.custom .face.right, .ds4 .face.right {
+    width: 72px;
+    height: 66px;
+    top: 71px;
+    right: 4px;
+    border-radius: 0 10px 10px 0;
+}
 
-.custom .touchpad {
+/* BOTONES DE ACCIÓN (GRANDES Y GORDITOS) */
+.custom .abxy, .ds4 .abxy {
     position: absolute;
-    width: 225px;
-    height: 115px;
-    top: 120px;
-    left: 287px;
-    border-radius: 8px;
+    width: 256px;
+    height: 256px;
+    top: 254px;
+    left: 846px;
 }
-.custom .touchpad.pressed {
-    background: rgba(56, 151, 240, 0.35);
+.custom .button, .ds4 .button {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    opacity: 0;
+    background-image: none !important;
+    transition: opacity 0.04s, transform 0.04s;
 }
+.custom .button.pressed, .ds4 .button.pressed {
+    opacity: 1;
+    transform: scale(0.92);
+}
+.custom .y, .ds4 .y { top: 0px; left: 84px; background: rgba(69, 214, 181, 0.55) !important; box-shadow: 0 0 22px #45d6b5; }
+.custom .b, .ds4 .b { top: 84px; right: 0px; background: rgba(240, 106, 121, 0.55) !important; box-shadow: 0 0 22px #f06a79; }
+.custom .a, .ds4 .a { top: 168px; left: 84px; background: rgba(106, 169, 235, 0.55) !important; box-shadow: 0 0 22px #6aa9eb; }
+.custom .x, .ds4 .x { top: 84px; left: 0px; background: rgba(213, 140, 232, 0.55) !important; box-shadow: 0 0 22px #d58ce8; }
 
-.custom .meta {
+/* PANEL TÁCTIL Y BOTÓN P */
+.custom .touchpad, .ds4 .touchpad {
     position: absolute;
-    width: 36px;
-    height: 36px;
-    top: 255px;
-    left: 382px;
+    width: 426px;
+    height: 216px;
+    top: 201px;
+    left: 387px;
+    border-radius: 18px;
+    background-image: none !important;
+}
+.custom .touchpad.pressed, .ds4 .touchpad.pressed {
+    background: rgba(29, 161, 242, 0.35) !important;
+}
+.custom .meta, .ds4 .meta {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    top: 452px;
+    left: 564px;
     border-radius: 50%;
 }
-.custom .meta.pressed {
-    background: rgba(56, 151, 240, 0.7);
-    box-shadow: 0 0 10px #3897f0;
+.custom .meta.pressed, .ds4 .meta.pressed {
+    background: rgba(29, 161, 242, 0.65) !important;
+    box-shadow: 0 0 22px #1da1f2;
 }
