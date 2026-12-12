@@ -19,16 +19,17 @@
     transform: none !important;
 }
 
-#gamepad-0.disconnected {
-    background: url("https://cdn.jsdelivr.net/gh/Ismael195on/PS4-Nacon-CSS-Gamepad@main/desconectado.png") no-repeat center center !important;
+#gamepad-0.disconnected,
+.controller.disconnected {
+    background: url("./desconectado.png") no-repeat center center !important;
     background-size: 806px 638px !important;
     width: 806px !important;
     height: 638px !important;
     opacity: 1 !important;
     filter: none !important;
 }
-
-#gamepad-0.disconnected div {
+#gamepad-0.disconnected div,
+.controller.disconnected div {
     display: none;
 }
 
