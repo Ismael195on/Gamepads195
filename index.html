@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nacon Wired Compact Camo Viewer</title>
+  <link rel="stylesheet" href="nacon-camo.css" />
+  <style>
+    body { margin: 0; background: transparent; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="gamepad-0" class="controller custom ds4 white">
+    <div class="triggers"><div class="trigger left"></div><div class="trigger right"></div></div>
+    <div class="bumpers"><div class="bumper left"></div><div class="bumper right"></div></div>
+    <div class="touchpad"></div>
+    <div class="meta"></div>
+    <div class="arrows"><div class="back"></div><div class="start"></div></div>
+    <div class="abxy"><div class="button a"></div><div class="button b"></div><div class="button x"></div><div class="button y"></div></div>
+    <div class="dpad"><div class="face up"></div><div class="face down"></div><div class="face left"></div><div class="face right"></div></div>
+    <div class="sticks"><div class="stick left"></div><div class="stick right"></div></div>
+  </div>
+  <script>
+    const gpEl = document.getElementById('gamepad-0');
+    const q = s => gpEl.querySelector(s);
+    function update() {
+      const gp = navigator.getGamepads()[0];
+      if (gp) {
+        const b = gp.buttons;
+        q('.a').classList.toggle('pressed', b[0]?.pressed);
+        q('.b').classList.toggle('pressed', b[1]?.pressed);
+        q('.x').classList.toggle('pressed', b[2]?.pressed);
+        q('.y').classList.toggle('pressed', b[3]?.pressed);
+        q('.bumper.left').classList.toggle('pressed', b[4]?.pressed);
+        q('.bumper.right').classList.toggle('pressed', b[5]?.pressed);
+        q('.trigger.left').style.opacity = b[6]?.value || 0;
+        q('.trigger.right').style.opacity = b[7]?.value || 0;
+        q('.back').classList.toggle('pressed', b[8]?.pressed);
+        q('.start').classList.toggle('pressed', b[9]?.pressed);
+        q('.stick.left').classList.toggle('pressed', b[10]?.pressed);
+        q('.stick.right').classList.toggle('pressed', b[11]?.pressed);
+        q('.face.up').classList.toggle('pressed', b[12]?.pressed);
+        q('.face.down').classList.toggle('pressed', b[13]?.pressed);
+        q('.face.left').classList.toggle('pressed', b[14]?.pressed);
+        q('.face.right').classList.toggle('pressed', b[15]?.pressed);
+        q('.meta').classList.toggle('pressed', b[16]?.pressed);
+        q('.touchpad').classList.toggle('pressed', b[17]?.pressed);
+        q('.stick.left').style.transform = `translate(${(gp.axes[0]||0)*18}px, ${(gp.axes[1]||0)*18}px)`;
+        q('.stick.right').style.transform = `translate(${(gp.axes[2]||0)*18}px, ${(gp.axes[3]||0)*18}px)`;
+      }
+      requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  </script>
+</body>
+</html>

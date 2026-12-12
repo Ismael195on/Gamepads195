@@ -1,15 +1,14 @@
 /* =========================================================
-   NACON WIRED COMPACT CAMO - JSDELIVR SVG + ESPECIFICIDAD
+   NACON WIRED COMPACT CAMO - MÁXIMA ESPECIFICIDAD (#gamepad-0)
    ========================================================= */
 
-.controller,
-.controller.custom,
-.controller.ds4,
-.controller.ds4.white,
+#gamepad-0.controller,
+#gamepad-0.controller.custom,
+#gamepad-0.controller.ds4,
+#gamepad-0.controller.ds4.white,
+#gamepad-0.controller.custom.ds4.white,
 .controller.custom.ds4.white {
-    background-image: url("https://cdn.jsdelivr.net/gh/Ismael195on/PS4-Nacon-CSS-Gamepad@main/nacon-base.svg") !important;
-    background-repeat: no-repeat !important;
-    background-position: center center !important;
+    background: url("https://cdn.jsdelivr.net/gh/Ismael195on/PS4-Nacon-CSS-Gamepad@main/nacon-base.svg") no-repeat center center !important;
     background-size: 806px 638px !important;
     width: 806px !important;
     height: 638px !important;
@@ -20,25 +19,23 @@
     transform: none !important;
 }
 
-.custom.disconnected,
-.ds4.disconnected {
+#gamepad-0.disconnected {
     opacity: 0.35;
     filter: grayscale(85%);
 }
-.custom.disconnected div,
-.ds4.disconnected div {
+#gamepad-0.disconnected div {
     display: none;
 }
 
 /* GATILLOS (L2 / R2) */
-.custom .triggers, .ds4 .triggers {
+#gamepad-0 .triggers {
     position: absolute;
     width: 604px;
     height: 94px;
     top: 1px;
     left: 101px;
 }
-.custom .trigger, .ds4 .trigger {
+#gamepad-0 .trigger {
     width: 103px;
     height: 93px;
     background: #1da1f2 !important;
@@ -46,18 +43,18 @@
     box-shadow: 0 0 16px #1da1f2;
     opacity: 0;
 }
-.custom .trigger.left, .ds4 .trigger.left { float: left; }
-.custom .trigger.right, .ds4 .trigger.right { float: right; }
+#gamepad-0 .trigger.left { float: left; }
+#gamepad-0 .trigger.right { float: right; }
 
 /* BUMPERS (L1 / R1) */
-.custom .bumpers, .ds4 .bumpers {
+#gamepad-0 .bumpers {
     position: absolute;
     width: 607px;
     height: 37px;
     top: 105px;
     left: 99px;
 }
-.custom .bumper, .ds4 .bumper {
+#gamepad-0 .bumper {
     width: 106px;
     height: 30px;
     background: #ffffff !important;
@@ -66,35 +63,33 @@
     opacity: 0;
     transition: opacity 0.05s;
 }
-.custom .bumper.pressed, .ds4 .bumper.pressed { opacity: 0.85; }
-.custom .bumper.left, .ds4 .bumper.left { float: left; }
-.custom .bumper.right, .ds4 .bumper.right { float: right; }
+#gamepad-0 .bumper.pressed { opacity: 0.85; }
+#gamepad-0 .bumper.left { float: left; }
+#gamepad-0 .bumper.right { float: right; }
 
 /* SHARE Y OPTIONS */
-.custom .arrows, .ds4 .arrows {
+#gamepad-0 .arrows {
     position: absolute;
     width: 368px;
     height: 36px;
     top: 156px;
     left: 219px;
 }
-.custom .back, .custom .start,
-.ds4 .back, .ds4 .start {
+#gamepad-0 .back, #gamepad-0 .start {
     width: 20px;
     height: 36px;
     border-radius: 10px;
     background: transparent !important;
 }
-.custom .back.pressed, .custom .start.pressed,
-.ds4 .back.pressed, .ds4 .start.pressed {
+#gamepad-0 .back.pressed, #gamepad-0 .start.pressed {
     background: #1da1f2 !important;
     box-shadow: 0 0 14px #1da1f2;
 }
-.custom .back, .ds4 .back { float: left; }
-.custom .start, .ds4 .start { float: right; }
+#gamepad-0 .back { float: left; }
+#gamepad-0 .start { float: right; }
 
 /* JOYSTICKS L3 / R3 */
-.custom .sticks, .ds4 .sticks {
+#gamepad-0 .sticks {
     position: absolute;
     width: 363px;
     height: 94px;
@@ -102,7 +97,7 @@
     left: 222px !important;
     margin: 0 !important;
 }
-.custom .stick, .ds4 .stick {
+#gamepad-0 .stick {
     position: absolute;
     width: 94px;
     height: 94px;
@@ -111,20 +106,20 @@
     box-sizing: border-box;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.14);
 }
-.custom .stick.left, .ds4 .stick.left {
+#gamepad-0 .stick.left {
     top: 0;
     left: 0;
     background:
         radial-gradient(circle, #2a2d32 1.6px, transparent 2.2px) 0 0 / 7px 7px,
         radial-gradient(circle at 35% 35%, #2f3339 0%, #16181b 70%, #0e0f11 100%) !important;
 }
-.custom .stick.right, .ds4 .stick.right {
+#gamepad-0 .stick.right {
     top: 0;
     right: 0;
     left: auto;
     background: radial-gradient(circle at 35% 35%, #34383f 0%, #191b1e 65%, #0e0f11 100%) !important;
 }
-.custom .stick::after, .ds4 .stick::after {
+#gamepad-0 .stick::after {
     content: "";
     position: absolute;
     top: 12px;
@@ -135,48 +130,48 @@
     border: 2px solid #353940;
     box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.85);
 }
-.custom .stick.pressed, .ds4 .stick.pressed {
+#gamepad-0 .stick.pressed {
     border-color: #1da1f2;
     box-shadow: 0 0 18px #1da1f2;
 }
 
 /* CRUCETA / D-PAD */
-.custom .dpad, .ds4 .dpad {
+#gamepad-0 .dpad {
     position: absolute;
     width: 140px;
     height: 140px;
     top: 187px;
     left: 82px;
 }
-.custom .face, .ds4 .face {
+#gamepad-0 .face {
     position: absolute;
     background: #1da1f2 !important;
     box-shadow: 0 0 15px #1da1f2;
     opacity: 0;
 }
-.custom .face.pressed, .ds4 .face.pressed { opacity: 0.9; }
-.custom .face.up, .ds4 .face.up {
+#gamepad-0 .face.pressed { opacity: 0.9; }
+#gamepad-0 .face.up {
     width: 44px;
     height: 48px;
     top: 3px;
     left: 48px;
     border-radius: 7px 7px 0 0;
 }
-.custom .face.down, .ds4 .face.down {
+#gamepad-0 .face.down {
     width: 44px;
     height: 48px;
     left: 48px;
     bottom: 3px;
     border-radius: 0 0 7px 7px;
 }
-.custom .face.left, .ds4 .face.left {
+#gamepad-0 .face.left {
     width: 48px;
     height: 44px;
     top: 48px;
     left: 3px;
     border-radius: 7px 0 0 7px;
 }
-.custom .face.right, .ds4 .face.right {
+#gamepad-0 .face.right {
     width: 48px;
     height: 44px;
     top: 48px;
@@ -185,14 +180,14 @@
 }
 
 /* BOTONES DE ACCIÓN */
-.custom .abxy, .ds4 .abxy {
+#gamepad-0 .abxy {
     position: absolute;
     width: 172px;
     height: 172px;
     top: 171px;
     left: 568px;
 }
-.custom .button, .ds4 .button {
+#gamepad-0 .button {
     position: absolute;
     width: 59px;
     height: 59px;
@@ -201,17 +196,17 @@
     background-image: none !important;
     transition: opacity 0.04s, transform 0.04s;
 }
-.custom .button.pressed, .ds4 .button.pressed {
+#gamepad-0 .button.pressed {
     opacity: 1;
     transform: scale(0.92);
 }
-.custom .y, .ds4 .y { top: 0px; left: 56.5px; background: rgba(69, 214, 181, 0.55) !important; box-shadow: 0 0 16px #45d6b5; }
-.custom .b, .ds4 .b { top: 56.5px; right: 0px; background: rgba(240, 106, 121, 0.55) !important; box-shadow: 0 0 16px #f06a79; }
-.custom .a, .ds4 .a { top: 113px; left: 56.5px; background: rgba(106, 169, 235, 0.55) !important; box-shadow: 0 0 16px #6aa9eb; }
-.custom .x, .ds4 .x { top: 56.5px; left: 0px; background: rgba(213, 140, 232, 0.55) !important; box-shadow: 0 0 16px #d58ce8; }
+#gamepad-0 .y { top: 0px; left: 56.5px; background: rgba(69, 214, 181, 0.55) !important; box-shadow: 0 0 16px #45d6b5; }
+#gamepad-0 .b { top: 56.5px; right: 0px; background: rgba(240, 106, 121, 0.55) !important; box-shadow: 0 0 16px #f06a79; }
+#gamepad-0 .a { top: 113px; left: 56.5px; background: rgba(106, 169, 235, 0.55) !important; box-shadow: 0 0 16px #6aa9eb; }
+#gamepad-0 .x { top: 56.5px; left: 0px; background: rgba(213, 140, 232, 0.55) !important; box-shadow: 0 0 16px #d58ce8; }
 
 /* PANEL TÁCTIL Y BOTÓN P */
-.custom .touchpad, .ds4 .touchpad {
+#gamepad-0 .touchpad {
     position: absolute;
     width: 286px;
     height: 145px;
@@ -220,10 +215,10 @@
     border-radius: 12px;
     background-image: none !important;
 }
-.custom .touchpad.pressed, .ds4 .touchpad.pressed {
+#gamepad-0 .touchpad.pressed {
     background: rgba(29, 161, 242, 0.35) !important;
 }
-.custom .meta, .ds4 .meta {
+#gamepad-0 .meta {
     position: absolute;
     width: 48px;
     height: 48px;
@@ -231,7 +226,7 @@
     left: 379px;
     border-radius: 50%;
 }
-.custom .meta.pressed, .ds4 .meta.pressed {
+#gamepad-0 .meta.pressed {
     background: rgba(29, 161, 242, 0.65) !important;
     box-shadow: 0 0 16px #1da1f2;
 }
