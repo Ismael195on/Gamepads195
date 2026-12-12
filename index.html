@@ -2,57 +2,179 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Nacon Wired Compact Camo Viewer</title>
-  <link rel="stylesheet" href="nacon-camo.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nacon Camo Gamepad Viewer</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./nacon-camo.css" />
   <style>
-    body { margin: 0; background: transparent; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    body {
+      margin: 0;
+      background: transparent;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
   </style>
 </head>
 <body>
-  <div id="gamepad-0" class="controller custom ds4 white">
-    <div class="triggers"><div class="trigger left"></div><div class="trigger right"></div></div>
-    <div class="bumpers"><div class="bumper left"></div><div class="bumper right"></div></div>
+  <div id="gamepad-0" class="controller custom ds4 white disconnected">
+    <div class="triggers">
+      <div class="trigger left"></div>
+      <div class="trigger right"></div>
+    </div>
+    <div class="bumpers">
+      <div class="bumper left"></div>
+      <div class="bumper right"></div>
+    </div>
     <div class="touchpad"></div>
     <div class="meta"></div>
-    <div class="arrows"><div class="back"></div><div class="start"></div></div>
-    <div class="abxy"><div class="button a"></div><div class="button b"></div><div class="button x"></div><div class="button y"></div></div>
-    <div class="dpad"><div class="face up"></div><div class="face down"></div><div class="face left"></div><div class="face right"></div></div>
-    <div class="sticks"><div class="stick left"></div><div class="stick right"></div></div>
+    <div class="arrows">
+      <div class="back"></div>
+      <div class="start"></div>
+    </div>
+    <div class="abxy">
+      <div class="button a"></div>
+      <div class="button b"></div>
+      <div class="button x"></div>
+      <div class="button y"></div>
+    </div>
+    <div class="dpad">
+      <div class="face up"></div>
+      <div class="face down"></div>
+      <div class="face left"></div>
+      <div class="face right"></div>
+    </div>
+    <div class="sticks">
+      <div class="stick left"></div>
+      <div class="stick right"></div>
+    </div>
   </div>
+
   <script>
-    const gpEl = document.getElementById('gamepad-0');
-    const q = s => gpEl.querySelector(s);
-    function update() {
-      const gps = navigator.getGamepads();
-      const gp = gps[0] || gps[1] || gps[2] || gps[3];
-      if (gp) {
-        const b = gp.buttons;
-        q('.a').classList.toggle('pressed', !!b[0]?.pressed);
-        q('.b').classList.toggle('pressed', !!b[1]?.pressed);
-        q('.x').classList.toggle('pressed', !!b[2]?.pressed);
-        q('.y').classList.toggle('pressed', !!b[3]?.pressed);
-        q('.bumper.left').classList.toggle('pressed', !!b[4]?.pressed);
-        q('.bumper.right').classList.toggle('pressed', !!b[5]?.pressed);
-        q('.trigger.left').style.opacity = b[6]?.value || 0;
-        q('.trigger.right').style.opacity = b[7]?.value || 0;
-        q('.back').classList.toggle('pressed', !!b[8]?.pressed);
-        q('.start').classList.toggle('pressed', !!b[9]?.pressed);
-        q('.stick.left').classList.toggle('pressed', !!b[10]?.pressed);
-        q('.stick.right').classList.toggle('pressed', !!b[11]?.pressed);
-        q('.face.up').classList.toggle('pressed', !!b[12]?.pressed);
-        q('.face.down').classList.toggle('pressed', !!b[13]?.pressed);
-        q('.face.left').classList.toggle('pressed', !!b[14]?.pressed);
-        q('.face.right').classList.toggle('pressed', !!b[15]?.pressed);
-        q('.meta').classList.toggle('pressed', !!b[16]?.pressed);
-        // Solo activa el touchpad si el botón 17 existe y su valor digital es exactamente 1 (evita parpadeos por ruido)
-        const tpPressed = b.length > 17 && b[17]?.pressed === true && b[17]?.value === 1;
-        q('.touchpad').classList.toggle('pressed', tpPressed);
-        q('.stick.left').style.transform = `translate(${(gp.axes[0]||0)*18}px, ${(gp.axes[1]||0)*18}px)`;
-        q('.stick.right').style.transform = `translate(${(gp.axes[2]||0)*18}px, ${(gp.axes[3]||0)*18}px)`;
-      }
-      requestAnimationFrame(update);
+    const gamepadEl = document.getElementById("gamepad-0");
+    const btnA = gamepadEl.querySelector(".button.a");
+    const btnB = gamepadEl.querySelector(".button.b");
+    const btnX = gamepadEl.querySelector(".button.x");
+    const btnY = gamepadEl.querySelector(".button.y");
+    const bumperL = gamepadEl.querySelector(".bumper.left");
+    const bumperR = gamepadEl.querySelector(".bumper.right");
+    const triggerL = gamepadEl.querySelector(".trigger.left");
+    const triggerR = gamepadEl.querySelector(".trigger.right");
+    const backBtn = gamepadEl.querySelector(".back");
+    const startBtn = gamepadEl.querySelector(".start");
+    const stickL = gamepadEl.querySelector(".stick.left");
+    const stickR = gamepadEl.querySelector(".stick.right");
+    const dpadUp = gamepadEl.querySelector(".face.up");
+    const dpadDown = gamepadEl.querySelector(".face.down");
+    const dpadLeft = gamepadEl.querySelector(".face.left");
+    const dpadRight = gamepadEl.querySelector(".face.right");
+    const metaBtn = gamepadEl.querySelector(".meta");
+    const touchpadBtn = gamepadEl.querySelector(".touchpad");
+
+    const deadzone = 0.12;
+    const maxStickMove = 14;
+
+    function isPressed(btn) {
+      return Boolean(btn && (btn.pressed || btn.value > 0.2));
     }
-    requestAnimationFrame(update);
+
+    function applyAxis(axis) {
+      if (Math.abs(axis) < deadzone) return 0;
+      const sign = Math.sign(axis);
+      return sign * ((Math.abs(axis) - deadzone) / (1 - deadzone));
+    }
+
+    function updateStick(el, x, y, pressed) {
+      if (!el) return;
+      const moveX = (applyAxis(x) * maxStickMove).toFixed(2);
+      const moveY = (applyAxis(y) * maxStickMove).toFixed(2);
+      el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      el.classList.toggle("pressed", Boolean(pressed));
+    }
+
+    function resetInputs() {
+      [
+        btnA, btnB, btnX, btnY,
+        bumperL, bumperR,
+        backBtn, startBtn,
+        dpadUp, dpadDown, dpadLeft, dpadRight,
+        metaBtn, touchpadBtn
+      ].forEach((el) => el && el.classList.remove("pressed"));
+
+      if (triggerL) triggerL.style.opacity = "0";
+      if (triggerR) triggerR.style.opacity = "0";
+      updateStick(stickL, 0, 0, false);
+      updateStick(stickR, 0, 0, false);
+    }
+
+    function getActiveGamepad() {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      if (!pads) return null;
+      if (pads[0] && pads[0].connected) return pads[0];
+      for (let i = 0; i < pads.length; i++) {
+        if (pads[i] && pads[i].connected) return pads[i];
+      }
+      return null;
+    }
+
+    function loop() {
+      const pad = getActiveGamepad();
+
+      if (!pad) {
+        gamepadEl.classList.add("disconnected");
+        resetInputs();
+        requestAnimationFrame(loop);
+        return;
+      }
+
+      gamepadEl.classList.remove("disconnected");
+      const b = pad.buttons || [];
+      const ax = pad.axes || [];
+
+      btnA?.classList.toggle("pressed", isPressed(b[0]));
+      btnB?.classList.toggle("pressed", isPressed(b[1]));
+      btnX?.classList.toggle("pressed", isPressed(b[2]));
+      btnY?.classList.toggle("pressed", isPressed(b[3]));
+
+      bumperL?.classList.toggle("pressed", isPressed(b[4]));
+      bumperR?.classList.toggle("pressed", isPressed(b[5]));
+
+      const valL2 = b[6] ? Math.max(0, Math.min(1, b[6].value)) : 0;
+      const valR2 = b[7] ? Math.max(0, Math.min(1, b[7].value)) : 0;
+      if (triggerL) triggerL.style.opacity = valL2 > 0.04 ? String(valL2) : "0";
+      if (triggerR) triggerR.style.opacity = valR2 > 0.04 ? String(valR2) : "0";
+
+      backBtn?.classList.toggle("pressed", isPressed(b[8]));
+      startBtn?.classList.toggle("pressed", isPressed(b[9]));
+
+      updateStick(stickL, ax[0] || 0, ax[1] || 0, isPressed(b[10]));
+      updateStick(stickR, ax[2] || 0, ax[3] || 0, isPressed(b[11]));
+
+      dpadUp?.classList.toggle("pressed", isPressed(b[12]));
+      dpadDown?.classList.toggle("pressed", isPressed(b[13]));
+      dpadLeft?.classList.toggle("pressed", isPressed(b[14]));
+      dpadRight?.classList.toggle("pressed", isPressed(b[15]));
+
+      metaBtn?.classList.toggle("pressed", isPressed(b[16]));
+      touchpadBtn?.classList.toggle("pressed", isPressed(b[17]));
+
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener("gamepadconnected", () => {
+      gamepadEl.classList.remove("disconnected");
+    });
+
+    window.addEventListener("gamepaddisconnected", () => {
+      if (!getActiveGamepad()) {
+        gamepadEl.classList.add("disconnected");
+        resetInputs();
+      }
+    });
+
+    requestAnimationFrame(loop);
   </script>
 </body>
 </html>
