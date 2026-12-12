@@ -15,4 +15,256 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 540'><defs><clipPath id='bodyClip'><path d='M 185 110 C 235 95, 515 95, 565 110 C 615 125, 650 185, 675 315 C 695 415, 665 480, 615 485 C 570 490, 535 425, 495 365 C 470 330, 445 325, 375 325 C 305 325, 280 330, 255 365 C 215 425, 180 490, 135 485 C 85 480, 55 415, 75 315 C 100 185, 135 125, 185 110 Z'/></clipPath><filter id='shadow' x='-10%' y='-10%' width='120%' height='120%'><feDropShadow dx='0' dy='12' stdDeviation='10' flood-color='%23000' flood-opacity='0.45'/></filter></defs><rect x='367' y='15' width='16' height='95' rx='4' fill='%23181a1b'/><rect x='361' y='55' width='28' height='8' rx='3' fill='%2325282a'/><rect x='362' y='68' width='26' height='8' rx='3' fill='%2325282a'/><rect x='363' y='81' width='24' height='8' rx='3' fill='%2325282a'/><path d='M 165 102 C 200 88, 255 92, 275 105 L 155 122 Z' fill='%23121314'/><path d='M 585 102 C 550 88, 495 92, 475 105 L 595 122 Z' fill='%23121314'/><g filter='url(%23shadow)'><g clip-path='url(%23bodyClip)'><rect width='750' height='540' fill='%23435943'/><polygon points='60,120 180,90 220,190 130,240 50,200' fill='%239aa898'/><polygon points='130,240 220,190 270,280 180,340 80,310' fill='%23282e29'/><polygon points='80,310 180,340 160,460 70,450' fill='%23334733'/><polygon points='70,420 140,410 155,495 75,490' fill='%231e221f'/><polygon points='220,190 340,170 360,290 270,280' fill='%238c9c8a'/><polygon points='250,275 375,270 375,345 245,355' fill='%23334733'/><polygon points='375,270 500,275 505,355 375,345' fill='%239aa898'/><polygon points='480,120 620,100 660,210 540,250 460,180' fill='%23334733'/><polygon points='540,250 660,210 695,330 580,360 510,290' fill='%23232824'/><polygon points='510,290 580,360 540,465 475,380' fill='%238c9c8a'/><polygon points='580,360 695,330 670,490 540,465' fill='%23334733'/><polygon points='320,95 430,95 450,150 300,150' fill='%23232824'/></g><path d='M 185 110 C 235 95, 515 95, 565 110 C 615 125, 650 185, 675 315 C 695 415, 665 480, 615 485 C 570 490, 535 425, 495 365 C 470 330, 445 325, 375 325 C 305 325, 280 330, 255 365 C 215 425, 180 490, 135 485 C 85 480, 55 415, 75 315 C 100 185, 135 125, 185 110 Z' fill='none' stroke='%23181c18' stroke-width='4'/></g><rect x='262' y='114' width='226' height='114' rx='10' fill='%2318191b' stroke='%230d0e0f' stroke-width='3'/><rect x='268' y='120' width='214' height='102' rx='6' fill='%23212326'/><text x='375' y='216' font-family='Arial, sans-serif' font-size='11' font-weight='bold' fill='%23484c52' text-anchor='middle' letter-spacing='2'>nacon</text><circle cx='375' cy='256' r='18' fill='%23141517' stroke='%232d3035' stroke-width='2'/><text x='375' y='261' font-family='Arial, sans-serif' font-size='12' font-weight='bold' fill='%23d0d5dd' text-anchor='middle'>PS</text><rect x='357' y='286' width='36' height='7' rx='3.5' fill='%2300a8ff'/><rect x='361' y='287.5' width='28' height='4' rx='2' fill='%238ce0ff'/><circle cx='268' cy='282' r='54' fill='%23141618' stroke='%23292d30' stroke-width='3'/><circle cx='482' cy='282' r='54' fill='%23141618' stroke='%23292d30' stroke-width='3'/><path d='M 158 148 H 186 V 176 H 214 V 204 H 186 V 232 H 158 V 204 H 130 V 176 H 158 Z' fill='%23141517' stroke='%232a2d32' stroke-width='3' stroke-linejoin='round'/><circle cx='578' cy='150' r='22' fill='%23141517' stroke='%232a2d32' stroke-width='2.5'/><polygon points='578,137 590,158 566,158' fill='none' stroke='%234fd1b5' stroke-width='2.8
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 540'><defs><clipPath id='bodyClip'><path d='M 185 110 C 235 95, 515 95, 565 110 C 615 125, 650 185, 675 315 C 695 415, 665 480, 615 485 C 570 490, 535 425, 495 365 C 470 330, 445 325, 375 325 C 305 325, 280 330, 255 365 C 215 425, 180 490, 135 485 C 85 480, 55 415, 75 315 C 100 185, 135 125, 185 110 Z'/></clipPath><filter id='shadow' x='-10%' y='-10%' width='120%' height='120%'><feDropShadow dx='0' dy='12' stdDeviation='10' flood-color='%23000' flood-opacity='0.45'/></filter></defs><rect x='367' y='15' width='16' height='95' rx='4' fill='%23181a1b'/><rect x='361' y='55' width='28' height='8' rx='3' fill='%2325282a'/><rect x='362' y='68' width='26' height='8' rx='3' fill='%2325282a'/><rect x='363' y='81' width='24' height='8' rx='3' fill='%2325282a'/><path d='M 165 102 C 200 88, 255 92, 275 105 L 155 122 Z' fill='%23121314'/><path d='M 585 102 C 550 88, 495 92, 475 105 L 595 122 Z' fill='%23121314'/><g filter='url(%23shadow)'><g clip-path='url(%23bodyClip)'><rect width='750' height='540' fill='%23435943'/><polygon points='60,120 180,90 220,190 130,240 50,200' fill='%239aa898'/><polygon points='130,240 220,190 270,280 180,340 80,310' fill='%23282e29'/><polygon points='80,310 180,340 160,460 70,450' fill='%23334733'/><polygon points='70,420 140,410 155,495 75,490' fill='%231e221f'/><polygon points='220,190 340,170 360,290 270,280' fill='%238c9c8a'/><polygon points='250,275 375,270 375,345 245,355' fill='%23334733'/><polygon points='375,270 500,275 505,355 375,345' fill='%239aa898'/><polygon points='480,120 620,100 660,210 540,250 460,180' fill='%23334733'/><polygon points='540,250 660,210 695,330 580,360 510,290' fill='%23232824'/><polygon points='510,290 580,360 540,465 475,380' fill='%238c9c8a'/><polygon points='580,360 695,330 670,490 540,465' fill='%23334733'/><polygon points='320,95 430,95 450,150 300,150' fill='%23232824'/></g><path d='M 185 110 C 235 95, 515 95, 565 110 C 615 125, 650 185, 675 315 C 695 415, 665 480, 615 485 C 570 490, 535 425, 495 365 C 470 330, 445 325, 375 325 C 305 325, 280 330, 255 365 C 215 425, 180 490, 135 485 C 85 480, 55 415, 75 315 C 100 185, 135 125, 185 110 Z' fill='none' stroke='%23181c18' stroke-width='4'/></g><rect x='262' y='114' width='226' height='114' rx='10' fill='%2318191b' stroke='%230d0e0f' stroke-width='3'/><rect x='268' y='120' width='214' height='102' rx='6' fill='%23212326'/><text x='375' y='216' font-family='Arial, sans-serif' font-size='11' font-weight='bold' fill='%23484c52' text-anchor='middle' letter-spacing='2'>nacon</text><circle cx='375' cy='256' r='18' fill='%23141517' stroke='%232d3035' stroke-width='2'/><text x='375' y='261' font-family='Arial, sans-serif' font-size='12' font-weight='bold' fill='%23d0d5dd' text-anchor='middle'>PS</text><rect x='357' y='286' width='36' height='7' rx='3.5' fill='%2300a8ff'/><rect x='361' y='287.5' width='28' height='4' rx='2' fill='%238ce0ff'/><circle cx='268' cy='282' r='54' fill='%23141618' stroke='%23292d30' stroke-width='3'/><circle cx='482' cy='282' r='54' fill='%23141618' stroke='%23292d30' stroke-width='3'/><path d='M 158 148 H 186 V 176 H 214 V 204 H 186 V 232 H 158 V 204 H 130 V 176 H 158 Z' fill='%23141517' stroke='%232a2d32' stroke-width='3' stroke-linejoin='round'/><circle cx='578' cy='150' r='22' fill='%23141517' stroke='%232a2d32' stroke-width='2.5'/><polygon points='578,137 590,158 566,158' fill='none' stroke='%234fd1b5' stroke-width='2.8' stroke-linejoin='round'/><circle cx='624' cy='194' r='22' fill='%23141517' stroke='%232a2d32' stroke-width='2.5'/><circle cx='624' cy='194' r='11' fill='none' stroke='%23eb6b7a' stroke-width='2.8'/><circle cx='578' cy='238' r='22' fill='%23141517' stroke='%232a2d32' stroke-width='2.5'/><line x1='569' y1='229' x2='587' y2='247' stroke='%236ea8e5' stroke-width='2.8' stroke-linecap='round'/><line x1='587' y1='229' x2='569' y2='247' stroke='%236ea8e5' stroke-width='2.8' stroke-linecap='round'/><circle cx='532' cy='194' r='22' fill='%23141517' stroke='%232a2d32' stroke-width='2.5'/><rect x='522' y='184' width='20' height='20' fill='none' stroke='%23d48ce8' stroke-width='2.8'/><rect x='234' y='125' width='12' height='26' rx='6' fill='%2318191b' stroke='%232e3136' stroke-width='2'/><rect x='504' y='125' width='12' height='26' rx='6' fill='%2318191b' stroke='%232e3136' stroke-width='2'/></svg>");
+}
+
+/* Mando desconectado */
+.custom.disconnected {
+    opacity: 0.35;
+    filter: grayscale(80%);
+}
+.custom.disconnected div {
+    display: none;
+}
+
+/* =========================================================
+   GATILLOS ANALÓGICOS (L2 / R2)
+   ========================================================= */
+.custom .triggers {
+    position: absolute;
+    width: 440px;
+    height: 24px;
+    top: 84px;
+    left: 155px;
+}
+.custom .trigger {
+    width: 110px;
+    height: 18px;
+    background: #00a8ff;
+    border-radius: 12px 12px 2px 2px;
+    box-shadow: 0 0 12px #00a8ff;
+    opacity: 0;
+}
+.custom .trigger.left { float: left; transform: rotate(-8deg); }
+.custom .trigger.right { float: right; transform: rotate(8deg); }
+
+/* =========================================================
+   BOTONES SUPERIORES (L1 / R1)
+   ========================================================= */
+.custom .bumpers {
+    position: absolute;
+    width: 445px;
+    height: 16px;
+    top: 98px;
+    left: 152px;
+}
+.custom .bumper {
+    width: 115px;
+    height: 12px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 0 12px #00a8ff;
+    opacity: 0;
+    transition: opacity 0.05s;
+}
+.custom .bumper.pressed {
+    opacity: 0.95;
+}
+.custom .bumper.left { float: left; transform: rotate(-7deg); }
+.custom .bumper.right { float: right; transform: rotate(7deg); }
+
+/* =========================================================
+   SHARE Y OPTIONS
+   ========================================================= */
+.custom .arrows {
+    position: absolute;
+    width: 282px;
+    height: 26px;
+    top: 125px;
+    left: 234px;
+}
+.custom .back, .custom .start {
+    width: 12px;
+    height: 26px;
+    border-radius: 6px;
+    background: transparent;
+}
+.custom .back.pressed, .custom .start.pressed {
+    background: #00a8ff;
+    box-shadow: 0 0 10px #00a8ff;
+}
+.custom .back { float: left; }
+.custom .start { float: right; }
+
+/* =========================================================
+   BOTONES DE ACCIÓN (Triángulo, Círculo, Equis, Cuadrado)
+   ========================================================= */
+.custom .abxy {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    top: 126px;
+    left: 508px;
+}
+.custom .button {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.04s, transform 0.04s;
+}
+.custom .button.pressed {
+    opacity: 1;
+    transform: scale(0.92);
+}
+
+/* Posición exacta sobre los 4 botones del SVG */
+.custom .y { /* Triángulo */
+    top: 2px;
+    left: 48px;
+    background: rgba(79, 209, 181, 0.45);
+    box-shadow: 0 0 14px #4fd1b5;
+}
+.custom .b { /* Círculo */
+    top: 46px;
+    right: 2px;
+    background: rgba(235, 107, 122, 0.45);
+    box-shadow: 0 0 14px #eb6b7a;
+}
+.custom .a { /* Equis */
+    top: 90px;
+    left: 48px;
+    background: rgba(110, 168, 229, 0.45);
+    box-shadow: 0 0 14px #6ea8e5;
+}
+.custom .x { /* Cuadrado */
+    top: 46px;
+    left: 2px;
+    background: rgba(212, 140, 232, 0.45);
+    box-shadow: 0 0 14px #d48ce8;
+}
+
+/* =========================================================
+   JOYSTICKS ANALÓGICOS (L3 y R3) - Dibujados en CSS puro
+   ========================================================= */
+.custom .sticks {
+    position: absolute;
+    width: 298px;
+    height: 84px;
+    top: 240px;
+    left: 226px;
+}
+.custom .stick {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    /* Textura radial realista del stick Nacon sin usar imágenes */
+    background: radial-gradient(circle at 35% 35%, #383c42 0%, #1c1e21 60%, #101113 100%);
+    border: 4px solid #2a2d32;
+    box-sizing: border-box;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.75), inset 0 0 8px rgba(0, 0, 0, 0.9);
+}
+/* Aro interior cóncavo del joystick */
+.custom .stick::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid #2f3338;
+    background: radial-gradient(circle, #181a1c 40%, #26292e 100%);
+}
+/* Al presionar L3 / R3 */
+.custom .stick.pressed {
+    border-color: #00a8ff;
+    box-shadow: 0 0 16px #00a8ff;
+}
+.custom .stick.left {
+    top: 0;
+    left: 0;
+}
+.custom .stick.right {
+    top: 0;
+    right: 0;
+}
+
+/* =========================================================
+   CRUCETA / D-PAD
+   ========================================================= */
+.custom .dpad {
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    top: 147px;
+    left: 129px;
+}
+.custom .face {
+    position: absolute;
+    background: #00a8ff;
+    box-shadow: 0 0 12px #00a8ff;
+    opacity: 0;
+}
+.custom .face.pressed {
+    opacity: 0.9;
+}
+.custom .face.up {
+    width: 26px;
+    height: 28px;
+    left: 30px;
+    top: 1px;
+    border-radius: 4px 4px 0 0;
+}
+.custom .face.down {
+    width: 26px;
+    height: 28px;
+    left: 30px;
+    bottom: 1px;
+    border-radius: 0 0 4px 4px;
+}
+.custom .face.left {
+    width: 28px;
+    height: 26px;
+    top: 30px;
+    left: 1px;
+    border-radius: 4px 0 0 4px;
+}
+.custom .face.right {
+    width: 28px;
+    height: 26px;
+    top: 30px;
+    right: 1px;
+    border-radius: 0 4px 4px 0;
+}
+
+/* =========================================================
+   PANEL TÁCTIL Y BOTÓN PS
+   ========================================================= */
+.custom .touchpad {
+    position: absolute;
+    width: 214px;
+    height: 102px;
+    top: 120px;
+    left: 268px;
+    border-radius: 6px;
+}
+.custom .touchpad.pressed {
+    background: rgba(0, 168, 255, 0.35);
+    box-shadow: inset 0 0 15px #00a8ff;
+}
+
+.custom .meta {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    top: 238px;
+    left: 357px;
+    border-radius: 50%;
+}
+.custom .meta.pressed {
+    background: rgba(0, 168, 255, 0.65);
+    box-shadow: 0 0 14px #00a8ff;
+}
