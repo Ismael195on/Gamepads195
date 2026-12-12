@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="950" viewBox="0 0 1200 950">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="950" viewBox="0 0 1200 950">
   <defs>
-    
     <path id="controllerBody" d="
       M 378 182
       C 465 166, 735 166, 822 182
@@ -22,25 +21,21 @@
       <use href="#controllerBody" />
     </clipPath>
 
-    
     <radialGradient id="volumeShade" cx="50%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06" />
       <stop offset="70%" stop-color="#000000" stop-opacity="0.05" />
       <stop offset="100%" stop-color="#000000" stop-opacity="0.38" />
     </radialGradient>
 
-    
     <pattern id="touchpadGrid" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
       <circle cx="5" cy="5" r="2.2" fill="#0d0e10" />
     </pattern>
 
-    
     <pattern id="leftStickGrid" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
       <circle cx="2.5" cy="2.5" r="1.6" fill="#0f1114" />
       <circle cx="6.5" cy="6.5" r="1.6" fill="#0f1114" />
     </pattern>
 
-    
     <filter id="blueLedGlow" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="8" result="blur" />
       <feMerge>
@@ -50,73 +45,54 @@
     </filter>
   </defs>
 
-  
+  <!-- GATILLOS L2 / R2 -->
   <g>
-    
     <path d="M 150 142 C 165 36, 196 2, 232 2 C 268 2, 292 36, 304 146 C 254 136, 196 136, 150 142 Z" fill="#1d2024" />
     <polygon points="150,142 166,46 218,76 196,138" fill="#282c31" />
     <polygon points="218,76 232,2 268,2 276,68" fill="#23272c" />
     <text x="238" y="116" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#434950" text-anchor="middle" letter-spacing="2">L2</text>
 
-    
     <path d="M 1050 142 C 1035 36, 1004 2, 968 2 C 932 2, 908 36, 896 146 C 946 136, 1004 136, 1050 142 Z" fill="#1d2024" />
     <polygon points="1050,142 1034,46 982,76 1004,138" fill="#282c31" />
     <polygon points="982,76 968,2 932,2 924,68" fill="#23272c" />
     <text x="962" y="116" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#434950" text-anchor="middle" letter-spacing="2">R2</text>
   </g>
 
-  
+  <!-- BUMPERS L1 / R1 -->
   <g>
     <path d="M 148 190 C 185 156, 265 152, 305 176 L 302 188 L 148 214 Z" fill="#1f2226" />
     <path d="M 1052 190 C 1015 156, 935 152, 895 176 L 898 188 L 1052 214 Z" fill="#1f2226" />
   </g>
 
-  
+  <!-- CARCASA CAMUFLAJE VERDE -->
   <g clip-path="url(#bodyClip)">
-    
     <rect width="1200" height="950" fill="#466048" />
-
-    
-    
     <polygon points="60,210 245,260 245,455 180,555 25,530" fill="#9ead9d" />
-    
     <polygon points="160,555 295,530 355,645 245,745 110,665" fill="#9ead9d" />
-    
     <polygon points="575,165 745,165 745,225 575,225" fill="#9ead9d" />
-    
     <polygon points="445,440 825,440 855,565 655,565 625,535 455,535" fill="#9ead9d" />
-    
     <polygon points="275,625 525,625 505,715 305,715" fill="#9ead9d" />
     <polygon points="675,625 925,625 895,715 695,715" fill="#9ead9d" />
-    
     <polygon points="1075,365 1195,415 1200,565 1115,535" fill="#9ead9d" />
     <polygon points="165,865 235,835 185,950 165,950" fill="#9ead9d" />
     <polygon points="945,740 1005,770 995,885 925,805" fill="#9ead9d" />
 
-    
-    
     <polygon points="245,180 420,170 390,265 245,285" fill="#272c29" />
     <polygon points="785,170 965,180 945,255 815,245" fill="#272c29" />
-    
     <polygon points="275,475 515,475 535,625 275,625" fill="#272c29" />
     <polygon points="685,475 925,475 925,625 665,625" fill="#272c29" />
     <polygon points="495,595 705,595 755,695 515,695" fill="#272c29" />
-    
     <polygon points="895,515 1115,535 1185,725 975,745 895,645" fill="#272c29" />
-    
     <polygon points="-10,735 95,835 165,885 165,950 -10,950" fill="#272c29" />
 
-    
     <polygon points="145,180 245,210 245,320 145,270" fill="#324934" />
     <polygon points="0,585 160,555 245,745 165,885 0,765" fill="#324934" />
     <polygon points="865,180 1085,235 1145,380 965,425 845,285" fill="#324934" />
     <polygon points="975,745 1195,715 1200,950 985,950" fill="#324934" />
-
-    
     <rect width="1200" height="950" fill="url(#volumeShade)" />
   </g>
 
-  
+  <!-- PANEL TÁCTIL -->
   <g>
     <rect x="382" y="196" width="436" height="226" rx="22" fill="#0d0e10" />
     <rect x="387" y="201" width="426" height="216" rx="18" fill="#25282c" stroke="#34383e" stroke-width="2" />
@@ -124,7 +100,7 @@
     <text x="600" y="403" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#0e1012" text-anchor="middle" letter-spacing="2.5">nacon</text>
   </g>
 
-  
+  <!-- SHARE Y OPTIONS ENDEREZADOS -->
   <g>
     <text x="341" y="216" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#141715" text-anchor="middle">SHARE</text>
     <rect x="326" y="232" width="30" height="54" rx="15" fill="#0d0e10" />
@@ -135,7 +111,7 @@
     <rect x="848" y="236" width="22" height="46" rx="11" fill="#23262b" stroke="#363a40" stroke-width="1.5" />
   </g>
 
-  
+  <!-- BOTÓN CENTRAL "P" Y LED AZUL -->
   <g>
     <circle cx="600" cy="488" r="36" fill="#0d0e10" />
     <circle cx="600" cy="488" r="31" fill="#1d2024" stroke="#34383e" stroke-width="2" />
@@ -146,24 +122,21 @@
     <rect x="572" y="571" width="56" height="3.5" rx="1.7" fill="#b3e5fc" />
   </g>
 
-  
+  <!-- CAVIDADES DE LOS JOYSTICKS -->
   <g>
-    
     <circle cx="400" cy="566" r="95" fill="#0d0e10" />
     <circle cx="400" cy="566" r="82" fill="#17191c" stroke="#2c3035" stroke-width="3" />
     <circle cx="400" cy="566" r="68" fill="#1e2125" stroke="#2f3339" stroke-width="2.5" />
     <circle cx="400" cy="566" r="48" fill="url(#leftStickGrid)" stroke="#2b2f35" stroke-width="2" />
 
-    
     <circle cx="800" cy="566" r="95" fill="#0d0e10" />
     <circle cx="800" cy="566" r="82" fill="#17191c" stroke="#2c3035" stroke-width="3" />
     <circle cx="800" cy="566" r="68" fill="#1e2125" stroke="#2f3339" stroke-width="2.5" />
     <circle cx="800" cy="566" r="48" fill="#25292e" stroke="#363a41" stroke-width="2" />
-    
     <path d="M 782 582 C 774 568, 782 544, 804 544 C 818 544, 824 556, 818 568 C 812 578, 796 576, 796 566 C 796 558, 804 556, 808 560" fill="none" stroke="#141619" stroke-width="5" stroke-linecap="round" />
   </g>
 
-  
+  <!-- CRUCETA / D-PAD -->
   <g>
     <path d="M 190 278 H 262 V 350 H 330 V 422 H 262 V 486 H 190 V 422 H 122 V 350 H 190 Z" fill="#0d0e10" />
     <path d="M 196 284 H 256 V 356 H 324 V 416 H 256 V 480 H 196 V 416 H 128 V 356 H 196 Z" fill="#1b1d21" stroke="#34383e" stroke-width="2.5" stroke-linejoin="round" />
@@ -173,25 +146,21 @@
     <polygon points="310,386 294,376 294,396" fill="#111214" />
   </g>
 
-  
+  <!-- BOTONES DE ACCIÓN GRANDES Y GORDITOS -->
   <g>
-    
     <circle cx="974" cy="298" r="46" fill="#0d0e10" />
     <circle cx="974" cy="298" r="40" fill="#1b1d21" stroke="#34383e" stroke-width="2.5" />
     <polygon points="974,274 996,312 952,312" fill="none" stroke="#45d6b5" stroke-width="4.5" stroke-linejoin="round" />
 
-    
     <circle cx="1058" cy="382" r="46" fill="#0d0e10" />
     <circle cx="1058" cy="382" r="40" fill="#1b1d21" stroke="#34383e" stroke-width="2.5" />
     <circle cx="1058" cy="382" r="21" fill="none" stroke="#f06a79" stroke-width="4.5" />
 
-    
     <circle cx="974" cy="466" r="46" fill="#0d0e10" />
     <circle cx="974" cy="466" r="40" fill="#1b1d21" stroke="#34383e" stroke-width="2.5" />
     <line x1="957" y1="449" x2="991" y2="483" stroke="#6aa9eb" stroke-width="4.5" stroke-linecap="round" />
     <line x1="991" y1="449" x2="957" y2="483" stroke="#6aa9eb" stroke-width="4.5" stroke-linecap="round" />
 
-    
     <circle cx="890" cy="382" r="46" fill="#0d0e10" />
     <circle cx="890" cy="382" r="40" fill="#1b1d21" stroke="#34383e" stroke-width="2.5" />
     <rect x="871" y="363" width="38" height="38" fill="none" stroke="#d58ce8" stroke-width="4.5" />
