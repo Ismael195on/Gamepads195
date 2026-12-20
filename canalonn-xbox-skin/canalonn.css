@@ -315,3 +315,35 @@
 .xbox {
     background-repeat: no-repeat;
 }
+
+
+/* ------------------------------------------------------------
+ *  CORRECCIONES PARA GAMEPADVIEWER
+ *  Su skin por defecto voltea el lado derecho y recoloca la
+ *  cruceta; esto fuerza nuestros valores.
+ * ------------------------------------------------------------ */
+.xbox .trigger.left, .xbox .trigger.right,
+.xbox .bumper.left, .xbox .bumper.right {
+    transform: none !important;
+    float: none !important;
+    right: auto !important;
+    background-position: 0 0 !important;
+    background-repeat: no-repeat !important;
+}
+.xbox .trigger.left  { left: 150px !important; top: 0 !important; }
+.xbox .trigger.right { left: 508px !important; top: 0 !important; }
+.xbox .bumper.left   { left: 105px !important; top: 132px !important; }
+.xbox .bumper.right  { left: 473px !important; top: 132px !important; }
+
+.xbox .face.up, .xbox .face.down, .xbox .face.left, .xbox .face.right {
+    left: 222px !important;
+    top: 344px !important;
+    width: 111px !important;
+    height: 112px !important;
+    right: auto !important;
+    bottom: auto !important;
+    background-position: 0 0 !important;
+    background-size: 111px 112px !important;
+    background-repeat: no-repeat !important;
+}
+.xbox .face.pressed { opacity: 1 !important; }
