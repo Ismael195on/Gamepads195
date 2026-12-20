@@ -347,3 +347,23 @@
     background-repeat: no-repeat !important;
 }
 .xbox .face.pressed { opacity: 1 !important; }
+
+/* ------------------------------------------------------------
+ *  CORRECCION DE STICKS PARA GAMEPADVIEWER
+ *  Fuerza el tamano grande (96 px) aunque la skin por defecto
+ *  tenga reglas mas especificas. El "?v=3" obliga al navegador
+ *  a descargar de nuevo la imagen si tenia la antigua en cache.
+ * ------------------------------------------------------------ */
+.xbox .stick.left, .xbox .stick.right {
+    width: 96px !important;
+    height: 96px !important;
+    right: auto !important;
+    bottom: auto !important;
+    background-image: url("canalonn-sticks.svg?v=3") !important;
+    background-size: 192px 96px !important;
+    background-repeat: no-repeat !important;
+    background-position: -96px 0 !important;
+}
+.xbox .stick.left  { left: 137.5px !important; top: 235.8px !important; }
+.xbox .stick.right { left: 425px !important;   top: 349.8px !important; }
+.xbox .stick.left.pressed, .xbox .stick.right.pressed { background-position: 0 0 !important; }
