@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="62" viewBox="473 132 172 62">
+    <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffbe6"/>
+            <stop offset=".5" stop-color="#ffe27d"/>
+            <stop offset="1" stop-color="#ffc42e"/>
+        </linearGradient>
+    </defs>
+    <path
+        d="M642.55,191.957
+           c-8.98-7.938-5.636-16.16-11.469-23.844
+           c0.24,0.326,0.486,0.652,0.698,0.979
+           c-0.028-0.013-96.527-42.059-120.8-34.478
+           c-15.569,4.869-27.242,15.331-32.831,18.224
+           l15.876,29.583
+           c11.169-12.678,21.942-23.005,31.057-24.761
+           c20.02-3.848,83.914,16.298,117.479,34.305
+           C642.557,191.964,642.553,191.96,642.55,191.957
+           z"
+        fill="url(#g)"
+        stroke="#fff4c4"
+        stroke-width="1.5"
+        stroke-linejoin="round"
+    />
+    <metadata>
+        <manifest/>
+    </metadata>
+</svg>

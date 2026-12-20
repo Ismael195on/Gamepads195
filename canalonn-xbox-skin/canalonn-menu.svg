@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38">
+    <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffbe6"/>
+            <stop offset=".5" stop-color="#ffe27d"/>
+            <stop offset="1" stop-color="#ffc42e"/>
+        </linearGradient>
+    </defs>
+    <circle
+        cx="19"
+        cy="19"
+        r="17.4"
+        fill="url(#g)"
+        stroke="#fff4c4"
+        stroke-width="2"
+    />
+    <g stroke="#6b3500" stroke-width="2" stroke-linecap="round">
+        <path d="M12 14.5h14M12 19h14M12 23.5h14"/>
+    </g>
+    <metadata>
+        <manifest/>
+    </metadata>
+</svg>

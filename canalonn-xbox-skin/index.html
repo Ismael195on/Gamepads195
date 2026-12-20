@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canalonn Gamepad Overlay</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./canalonn.css" />
+
+    <style>
+        /* Fondo transparente para que OBS solo muestre el mando */
+        body {
+            margin: 0;
+            background: transparent;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        #gamepad-0 {
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== MANDO ========== -->
+    <!-- Empieza como "disconnected"; el JS lo cambia al detectar un mando -->
+    <div id="gamepad-0" class="controller xbox disconnected">
+
+        <div class="triggers">
+            <div class="trigger left"></div>
+            <div class="trigger right"></div>
+        </div>
+
+        <div class="bumpers">
+            <div class="bumper left"></div>
+            <div class="bumper right"></div>
+        </div>
+
+        <div class="quadrant p0"></div>
+
+        <div class="arrows">
+            <div class="back"></div>
+            <div class="start"></div>
+        </div>
+
+        <div class="abxy">
+            <div class="button a"></div>
+            <div class="button b"></div>
+            <div class="button x"></div>
+            <div class="button y"></div>
+        </div>
+
+        <div class="dpad">
+            <div class="face up"></div>
+            <div class="face down"></div>
+            <div class="face left"></div>
+            <div class="face right"></div>
+        </div>
+
+        <div class="sticks">
+            <div class="stick left"></div>
+            <div class="stick right"></div>
+        </div>
+
+    </div>
+
+
+    <script>
+        /* ============================================================
+         *  LECTURA DEL MANDO (Gamepad API del navegador)
+         *
+         *  Indices de botones (mando Xbox estandar):
+         *    0 A      1 B      2 X       3 Y
+         *    4 LB     5 RB     6 LT      7 RT
+         *    8 View   9 Menu   10 L3     11 R3
+         *    12 Arriba  13 Abajo  14 Izquierda  15 Derecha
+         *
+         *  Ejes: 0 / 1 = stick izquierdo (x, y)
+         *        2 / 3 = stick derecho   (x, y)
+         * ============================================================ */
+
+
+        /* ---------- Ajustes ---------- */
+        const ZONA_MUERTA = 0.12;      // ignora movimientos muy pequenos del stick
+        const MOVIMIENTO_STICK = 16;   // pixeles que se mueve el stick dibujado
+        const UMBRAL_PULSADO = 0.2;    // valor a partir del cual un boton cuenta como pulsado
+        const UMBRAL_GATILLO = 0.04;   // valor minimo para empezar a mostrar un gatillo
+
+
+        /* ---------- Elementos del mando ---------- */
+        const mando = document.getElementById("gamepad-0");
+
+        const botonA = mando.querySelector(".button.a");
+        const botonB = mando.querySelector(".button.b");
+        const botonX = mando.querySelector(".button.x");
+        const botonY = mando.querySelector(".button.y");
+
+        const hombroIzq = mando.querySelector(".bumper.left");
+        const hombroDer = mando.querySelector(".bumper.right");
+
+        const gatilloIzq = mando.querySelector(".trigger.left");
+        const gatilloDer = mando.querySelector(".trigger.right");
+
+        const botonView = mando.querySelector(".back");
+        const botonMenu = mando.querySelector(".start");
+
+        const stickIzq = mando.querySelector(".stick.left");
+        const stickDer = mando.querySelector(".stick.right");
+
+        const crucetaArriba = mando.querySelector(".face.up");
+        const crucetaAbajo = mando.querySelector(".face.down");
+        const crucetaIzq = mando.querySelector(".face.left");
+        const crucetaDer = mando.querySelector(".face.right");
+
+
+        /* ---------- Utilidades ---------- */
+
+        // true si el boton esta pulsado (o casi, en los gatillos analogicos)
+        function estaPulsado(boton) {
+            return Boolean(boton && (boton.pressed || boton.value > UMBRAL_PULSADO));
+        }
+
+        // Quita la zona muerta del eje y lo reescala a un rango de -1 a 1
+        function ajustarEje(eje) {
+            if (Math.abs(eje) < ZONA_MUERTA) return 0;
+
+            const signo = Math.sign(eje);
+            return signo * ((Math.abs(eje) - ZONA_MUERTA) / (1 - ZONA_MUERTA));
+        }
+
+        // Mueve el stick dibujado y lo marca como pulsado si se aprieta (L3 / R3)
+        function actualizarStick(elemento, x, y, pulsado) {
+            if (!elemento) return;
+
+            const moverX = (ajustarEje(x) * MOVIMIENTO_STICK).toFixed(2);
+            const moverY = (ajustarEje(y) * MOVIMIENTO_STICK).toFixed(2);
+
+            elemento.style.transform = `translate(${moverX}px, ${moverY}px)`;
+            elemento.classList.toggle("pressed", Boolean(pulsado));
+        }
+
+        // Muestra un gatillo con la opacidad segun lo apretado que este (0 a 1)
+        function actualizarGatillo(elemento, boton) {
+            if (!elemento) return;
+
+            const valor = boton ? Math.max(0, Math.min(1, boton.value)) : 0;
+            elemento.style.opacity = valor > UMBRAL_GATILLO ? String(valor) : "0";
+        }
+
+        // Deja el mando en reposo (todo suelto)
+        function reiniciarMando() {
+            [
+                botonA, botonB, botonX, botonY,
+                hombroIzq, hombroDer,
+                botonView, botonMenu,
+                crucetaArriba, crucetaAbajo, crucetaIzq, crucetaDer
+            ].forEach((elemento) => elemento && elemento.classList.remove("pressed"));
+
+            if (gatilloIzq) gatilloIzq.style.opacity = "0";
+            if (gatilloDer) gatilloDer.style.opacity = "0";
+
+            actualizarStick(stickIzq, 0, 0, false);
+            actualizarStick(stickDer, 0, 0, false);
+        }
+
+        // Devuelve el primer mando conectado, o null si no hay ninguno
+        function obtenerMando() {
+            const mandos = navigator.getGamepads ? navigator.getGamepads() : [];
+            if (!mandos) return null;
+
+            if (mandos[0] && mandos[0].connected) return mandos[0];
+
+            for (let i = 0; i < mandos.length; i++) {
+                if (mandos[i] && mandos[i].connected) return mandos[i];
+            }
+
+            return null;
+        }
+
+
+        /* ---------- Bucle principal (se repite en cada frame) ---------- */
+        function bucle() {
+            const pad = obtenerMando();
+
+            // Sin mando: pantalla de desconectado
+            if (!pad) {
+                mando.classList.add("disconnected");
+                reiniciarMando();
+                requestAnimationFrame(bucle);
+                return;
+            }
+
+            mando.classList.remove("disconnected");
+
+            const botones = pad.buttons || [];
+            const ejes = pad.axes || [];
+
+            // Botones A B X Y
+            botonA?.classList.toggle("pressed", estaPulsado(botones[0]));
+            botonB?.classList.toggle("pressed", estaPulsado(botones[1]));
+            botonX?.classList.toggle("pressed", estaPulsado(botones[2]));
+            botonY?.classList.toggle("pressed", estaPulsado(botones[3]));
+
+            // Hombros
+            hombroIzq?.classList.toggle("pressed", estaPulsado(botones[4]));
+            hombroDer?.classList.toggle("pressed", estaPulsado(botones[5]));
+
+            // Gatillos
+            actualizarGatillo(gatilloIzq, botones[6]);
+            actualizarGatillo(gatilloDer, botones[7]);
+
+            // View / Menu
+            botonView?.classList.toggle("pressed", estaPulsado(botones[8]));
+            botonMenu?.classList.toggle("pressed", estaPulsado(botones[9]));
+
+            // Sticks (movimiento + pulsacion L3 / R3)
+            actualizarStick(stickIzq, ejes[0] || 0, ejes[1] || 0, estaPulsado(botones[10]));
+            actualizarStick(stickDer, ejes[2] || 0, ejes[3] || 0, estaPulsado(botones[11]));
+
+            // Cruceta
+            crucetaArriba?.classList.toggle("pressed", estaPulsado(botones[12]));
+            crucetaAbajo?.classList.toggle("pressed", estaPulsado(botones[13]));
+            crucetaIzq?.classList.toggle("pressed", estaPulsado(botones[14]));
+            crucetaDer?.classList.toggle("pressed", estaPulsado(botones[15]));
+
+            requestAnimationFrame(bucle);
+        }
+
+
+        /* ---------- Eventos de conexion ---------- */
+        window.addEventListener("gamepadconnected", () => {
+            mando.classList.remove("disconnected");
+        });
+
+        window.addEventListener("gamepaddisconnected", () => {
+            if (!obtenerMando()) {
+                mando.classList.add("disconnected");
+                reiniciarMando();
+            }
+        });
+
+
+        /* ---------- Arranque ---------- */
+        requestAnimationFrame(bucle);
+    </script>
+
+</body>
+
+</html>

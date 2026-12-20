@@ -1,0 +1,313 @@
+/* ============================================================
+ *  CANALONN - Mando Xbox naranja / dorado
+ *  Overlay para OBS (Fuente Navegador) o GamepadViewer
+ *
+ *  Tamano del mando: 750 x 630 px.
+ *  Todas las piezas se colocan con coordenadas absolutas
+ *  (left / top) sobre el mando base.
+ *
+ *  INDICE
+ *    1. Mando base y estado desconectado
+ *    2. Gatillos (LT / RT)
+ *    3. Hombros (LB / RB)
+ *    4. View / Menu
+ *    5. Botones A B X Y
+ *    6. Sticks
+ *    7. Cruceta
+ *    8. Extras
+ * ============================================================ */
+
+
+/* ------------------------------------------------------------
+ *  1. MANDO BASE Y ESTADO DESCONECTADO
+ * ------------------------------------------------------------ */
+.controller.xbox {
+    background: url("canalonn-base.svg") no-repeat center;
+    width: 750px;
+    height: 630px;
+    position: relative;
+}
+
+/* Sin mando conectado: se cambia la imagen y se ocultan las piezas */
+.xbox.disconnected {
+    background: url("canalonn-disconnected.svg") no-repeat center;
+}
+
+.xbox.disconnected div {
+    display: none;
+}
+
+/* GamepadViewer dibuja este bloque por defecto y aqui no se usa */
+.xbox .quadrant {
+    display: none;
+}
+
+
+/* ------------------------------------------------------------
+ *  2. GATILLOS (LT / RT)
+ *     Se muestran poco a poco: la opacidad la cambia el JS
+ * ------------------------------------------------------------ */
+.xbox .triggers {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 750px;
+    height: 123px;
+}
+
+.xbox .trigger {
+    position: absolute;
+    width: 92px;
+    height: 123px;
+    opacity: 0;
+    transform: none;
+    float: none;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+}
+
+.xbox .trigger.left {
+    left: 150px;
+    top: 0;
+    background-image: url("canalonn-gatillo-izq.svg");
+}
+
+.xbox .trigger.right {
+    left: 508px;
+    top: 0;
+    right: auto;
+    background-image: url("canalonn-gatillo-der.svg");
+}
+
+
+/* ------------------------------------------------------------
+ *  3. HOMBROS (LB / RB)
+ * ------------------------------------------------------------ */
+.xbox .bumpers {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 750px;
+    height: 200px;
+}
+
+.xbox .bumper {
+    position: absolute;
+    width: 172px;
+    height: 62px;
+    opacity: 0;
+    transform: none;
+    float: none;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+}
+
+.xbox .bumper.pressed {
+    opacity: 1;
+}
+
+.xbox .bumper.left {
+    left: 105px;
+    top: 132px;
+    background-image: url("canalonn-hombro-izq.svg");
+}
+
+.xbox .bumper.right {
+    left: 473px;
+    top: 132px;
+    right: auto;
+    background-image: url("canalonn-hombro-der.svg");
+}
+
+
+/* ------------------------------------------------------------
+ *  4. VIEW / MENU
+ * ------------------------------------------------------------ */
+.xbox .arrows {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 750px;
+    height: 630px;
+}
+
+.xbox .back,
+.xbox .start {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    top: 261.4px;
+    opacity: 0;
+    float: none;
+    background-repeat: no-repeat;
+}
+
+.xbox .back.pressed,
+.xbox .start.pressed {
+    opacity: 1;
+}
+
+.xbox .back {
+    left: 303.1px;
+    background-image: url("canalonn-view.svg");
+    background-position: 0 0;
+}
+
+.xbox .start {
+    left: 411.1px;
+    background-image: url("canalonn-menu.svg");
+    background-position: 0 0;
+}
+
+
+/* ------------------------------------------------------------
+ *  5. BOTONES A B X Y
+ *     Una sola imagen con 2 filas y 4 columnas (54 x 54 px cada una)
+ *       - Fila de arriba : reposo   (dorado, letra de color)
+ *       - Fila de abajo  : pulsado  (del color del boton)
+ *       - Columnas       : A, B, X, Y
+ * ------------------------------------------------------------ */
+.xbox .abxy {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 750px;
+    height: 630px;
+}
+
+.xbox .button {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    background: url("canalonn-botones-abxy.svg") no-repeat;
+    background-size: 216px 108px;
+    margin-top: 0;
+    opacity: 1;
+}
+
+.xbox .button.pressed {
+    background-position-y: -54px;
+    margin-top: 0;
+    opacity: 1;
+}
+
+.xbox .a {
+    background-position-x: 0;
+    left: 539.8px;
+    top: 303.1px;
+}
+
+.xbox .b {
+    background-position-x: -54px;
+    left: 590.3px;
+    top: 252.5px;
+    right: auto;
+}
+
+.xbox .x {
+    background-position-x: -108px;
+    left: 489.2px;
+    top: 252.5px;
+}
+
+.xbox .y {
+    background-position-x: -162px;
+    left: 539.8px;
+    top: 202px;
+}
+
+
+/* ------------------------------------------------------------
+ *  6. STICKS
+ *     Una sola imagen con 2 estados (84 x 84 px cada uno)
+ *       - Izquierda : pulsado (dorado)
+ *       - Derecha   : reposo  (marron)
+ *     El JS los mueve con transform: translate()
+ * ------------------------------------------------------------ */
+.xbox .sticks {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 750px;
+    height: 630px;
+}
+
+.xbox .stick {
+    position: absolute;
+    width: 84px;
+    height: 84px;
+    background: url("canalonn-sticks.svg") no-repeat;
+    background-size: 168px 84px;
+    background-position: -84px 0;
+}
+
+.xbox .stick.pressed {
+    background-position: 0 0;
+}
+
+.xbox .stick.left {
+    left: 143.5px;
+    top: 241.8px;
+}
+
+.xbox .stick.right {
+    left: 431px;
+    top: 355.8px;
+}
+
+
+/* ------------------------------------------------------------
+ *  7. CRUCETA
+ *     Cada brazo es una imagen con las mismas medidas y posicion,
+ *     asi que solo cambia la imagen. Aparece al pulsar.
+ * ------------------------------------------------------------ */
+.xbox .dpad {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 750px;
+    height: 630px;
+}
+
+.xbox .face {
+    position: absolute;
+    left: 222px;
+    top: 344px;
+    width: 111px;
+    height: 112px;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    opacity: 0;
+}
+
+.xbox .face.pressed {
+    opacity: 1;
+}
+
+.xbox .face.up {
+    background-image: url("canalonn-cruceta-arriba.svg");
+}
+
+.xbox .face.down {
+    background-image: url("canalonn-cruceta-abajo.svg");
+}
+
+.xbox .face.left {
+    background-image: url("canalonn-cruceta-izq.svg");
+}
+
+.xbox .face.right {
+    background-image: url("canalonn-cruceta-der.svg");
+}
+
+
+/* ------------------------------------------------------------
+ *  8. EXTRAS
+ * ------------------------------------------------------------ */
+.xbox.half {
+    margin-top: -315px;
+}
+
+.xbox {
+    background-repeat: no-repeat;
+}
