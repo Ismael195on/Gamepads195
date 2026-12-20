@@ -8,62 +8,62 @@
     <defs>
         <!-- Dorado: hombros, aros de los sticks y logo -->
         <linearGradient id="bgold" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fff1ad"/>
-            <stop offset=".45" stop-color="#f8c53b"/>
-            <stop offset="1" stop-color="#cf8a10"/>
+            <stop offset="0" stop-color="#fbe3b8"/>
+            <stop offset=".45" stop-color="#f4b961"/>
+            <stop offset="1" stop-color="#d58338"/>
         </linearGradient>
         <!-- Naranja del cuerpo (degradado vertical) -->
         <linearGradient id="orange" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffa244"/>
-            <stop offset=".5" stop-color="#f77c1a"/>
-            <stop offset="1" stop-color="#e05a07"/>
+            <stop offset="0" stop-color="#f4b961"/>
+            <stop offset=".5" stop-color="#d58338"/>
+            <stop offset="1" stop-color="#c2511c"/>
         </linearGradient>
         <!-- Brillo suave sobre el cuerpo -->
         <radialGradient id="shine" cx=".32" cy=".22" r=".7">
-            <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+            <stop offset="0" stop-color="#fff" stop-opacity=".09"/>
             <stop offset="1" stop-color="#fff" stop-opacity="0"/>
         </radialGradient>
         <!-- Pestana central superior -->
         <linearGradient id="tab" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffb45e"/>
-            <stop offset="1" stop-color="#f68a26"/>
+            <stop offset="0" stop-color="#f8c677"/>
+            <stop offset="1" stop-color="#dc8d3f"/>
         </linearGradient>
         <!-- Gatillos: cara frontal -->
         <linearGradient id="trig" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#6a3c27"/>
-            <stop offset="1" stop-color="#321a0f"/>
+            <stop offset="0" stop-color="#4d130a"/>
+            <stop offset="1" stop-color="#260f09"/>
         </linearGradient>
         <!-- Gatillos: lateral -->
         <linearGradient id="trigf" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#4a2918"/>
-            <stop offset="1" stop-color="#25120a"/>
+            <stop offset="0" stop-color="#260f09"/>
+            <stop offset="1" stop-color="#100101"/>
         </linearGradient>
         <!-- Pozo grande de los sticks -->
         <radialGradient id="well" cx=".5" cy=".42" r=".6">
-            <stop offset="0" stop-color="#e26a12"/>
-            <stop offset=".8" stop-color="#b94606"/>
-            <stop offset="1" stop-color="#8f3304"/>
+            <stop offset="0" stop-color="#c2511c"/>
+            <stop offset=".8" stop-color="#a4180a"/>
+            <stop offset="1" stop-color="#73160b"/>
         </radialGradient>
         <!-- Pozo interior de los sticks -->
         <radialGradient id="well2" cx=".5" cy=".4" r=".62">
-            <stop offset="0" stop-color="#d95f0c"/>
-            <stop offset="1" stop-color="#a23d05"/>
+            <stop offset="0" stop-color="#a4180a"/>
+            <stop offset="1" stop-color="#73160b"/>
         </radialGradient>
         <!-- Disco dorado de la cruceta -->
         <linearGradient id="dpad" x1="0" y1="0" x2=".7" y2="1">
-            <stop offset="0" stop-color="#fff0a5"/>
-            <stop offset=".5" stop-color="#f6bf36"/>
-            <stop offset="1" stop-color="#c98310"/>
+            <stop offset="0" stop-color="#fbe3b8"/>
+            <stop offset=".5" stop-color="#f4b961"/>
+            <stop offset="1" stop-color="#d58338"/>
         </linearGradient>
         <!-- Pozos de los botones A B X Y -->
         <radialGradient id="btnwell" cx=".5" cy=".4" r=".65">
-            <stop offset="0" stop-color="#d4590a"/>
-            <stop offset="1" stop-color="#9c3a04"/>
+            <stop offset="0" stop-color="#a4180a"/>
+            <stop offset="1" stop-color="#73160b"/>
         </radialGradient>
         <!-- Boton guia (reserva) -->
         <radialGradient id="guide" cx=".5" cy=".4" r=".65">
-            <stop offset="0" stop-color="#6a3a24"/>
-            <stop offset="1" stop-color="#2b150c"/>
+            <stop offset="0" stop-color="#4d130a"/>
+            <stop offset="1" stop-color="#260f09"/>
         </radialGradient>
         <!-- Recorte con la forma del cuerpo (lo usan los agarres) -->
         <clipPath id="bodyclip">
@@ -101,7 +101,7 @@
            C163.348,4.974,194.24,10.762,200.996,5.466
            z"
         fill="url(#trigf)"
-        stroke="#e9a226"
+        stroke="#f4b961"
         stroke-width="1.6"
         stroke-linejoin="round"
     />
@@ -116,7 +116,7 @@
            C208.624,0.091,215.773-0.307,228.022,0.142
            z"
         fill="url(#trig)"
-        stroke="#e9a226"
+        stroke="#f4b961"
         stroke-width="1.6"
         stroke-linejoin="round"
     />
@@ -128,7 +128,7 @@
            C586.728,4.974,555.822,10.762,549.08,5.466
            z"
         fill="url(#trigf)"
-        stroke="#e9a226"
+        stroke="#f4b961"
         stroke-width="1.6"
         stroke-linejoin="round"
     />
@@ -143,7 +143,7 @@
            C541.453,0.091,534.302-0.307,522.043,0.142
            z"
         fill="url(#trig)"
-        stroke="#e9a226"
+        stroke="#f4b961"
         stroke-width="1.6"
         stroke-linejoin="round"
     />
@@ -203,7 +203,7 @@
                L160,452
                C180,490 196,520 214,548"
             fill="none"
-            stroke="#a63c05"
+            stroke="#73160b"
             stroke-width="5"
             stroke-linejoin="round"
             opacity=".35"
@@ -215,7 +215,7 @@
                L 590,452
                C 570,490 554,520 536,548"
             fill="none"
-            stroke="#a63c05"
+            stroke="#73160b"
             stroke-width="5"
             stroke-linejoin="round"
             opacity=".35"
@@ -232,7 +232,7 @@
                L-20,660
                L-20,190
                Z"
-            fill="#523021"
+            fill="#73160b"
         />
         <path
             d="M 686,208
@@ -245,7 +245,7 @@
                L770,660
                L770,190
                Z"
-            fill="#523021"
+            fill="#73160b"
         />
         <path
             d="M64,208
@@ -254,7 +254,7 @@
                L160,452
                C180,490 196,520 214,548"
             fill="none"
-            stroke="#6e402b"
+            stroke="#a4180a"
             stroke-width="1.2"
             stroke-linejoin="round"
             opacity=".7"
@@ -267,7 +267,7 @@
                L 590,452
                C 570,490 554,520 536,548"
             fill="none"
-            stroke="#6e402b"
+            stroke="#a4180a"
             stroke-width="1.2"
             stroke-linejoin="round"
             opacity=".7"
@@ -296,7 +296,7 @@
            C751.767,469.114,727.093,369.984,664.368,213.96
            z"
         fill="none"
-        stroke="#9d3d05"
+        stroke="#73160b"
         stroke-width="2"
     />
 
@@ -313,7 +313,7 @@
            C273.088,152.842,273.092,152.845,273.097,152.847
            z"
         fill="url(#bgold)"
-        stroke="#8a5207"
+        stroke="#98551a"
         stroke-width="1.4"
         stroke-linejoin="round"
     />
@@ -329,7 +329,7 @@
            C642.557,191.964,642.553,191.96,642.55,191.957
            z"
         fill="url(#bgold)"
-        stroke="#8a5207"
+        stroke="#98551a"
         stroke-width="1.4"
         stroke-linejoin="round"
     />
@@ -345,7 +345,7 @@
            C464.56,155.431,375.615,156.499,375.615,156.499
            z"
         fill="url(#tab)"
-        stroke="#b0480a"
+        stroke="#c2511c"
         stroke-width="1.6"
     />
     <path
@@ -359,7 +359,7 @@
            c11.631,1.905,100.548,2.973,100.548,2.973
            S464.56,155.431,476.191,153.526
            z"
-        fill="#c8570c"
+        fill="#c2511c"
         opacity=".55"
     />
 
@@ -369,7 +369,7 @@
         cy="196.412"
         r="34"
         fill="url(#bgold)"
-        stroke="#8a5207"
+        stroke="#98551a"
         stroke-width="1.2"
     />
     <circle cx="375.005" cy="196.412" r="32.576" fill="#FFFFFF"/>
@@ -407,16 +407,16 @@
     />
 
     <!-- ========== BOTONES PEQUENOS VIEW / MENU ========== -->
-    <circle cx="322.12" cy="280.37" r="18.8" fill="#8f3404"/>
+    <circle cx="322.12" cy="280.37" r="18.8" fill="#73160b"/>
     <circle
         cx="322.12"
         cy="280.37"
         r="16.1"
-        fill="#4b2616"
-        stroke="#240f06"
+        fill="#4d130a"
+        stroke="#100101"
         stroke-width="1.2"
     />
-    <g fill="none" stroke="#f3b631" stroke-width="1.7">
+    <g fill="none" stroke="#f4b961" stroke-width="1.7">
         <rect x="314.52" y="274.97" width="9" height="7.4" rx="1"/>
         <rect
             x="320.72"
@@ -424,19 +424,19 @@
             width="9"
             height="7.4"
             rx="1"
-            fill="#4b2616"
+            fill="#4d130a"
         />
     </g>
-    <circle cx="430.13" cy="280.37" r="18.8" fill="#8f3404"/>
+    <circle cx="430.13" cy="280.37" r="18.8" fill="#73160b"/>
     <circle
         cx="430.13"
         cy="280.37"
         r="16.1"
-        fill="#4b2616"
-        stroke="#240f06"
+        fill="#4d130a"
+        stroke="#100101"
         stroke-width="1.2"
     />
-    <g stroke="#f3b631" stroke-width="1.8" stroke-linecap="round">
+    <g stroke="#f4b961" stroke-width="1.8" stroke-linecap="round">
         <path d="M423.13 275.87h14M423.13 280.37h14M423.13 284.87h14"/>
     </g>
 
@@ -446,7 +446,7 @@
         cy="283.8"
         r="67.7"
         fill="url(#well)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="2"
     />
     <circle
@@ -462,7 +462,7 @@
         cy="283.8"
         r="56"
         fill="url(#well2)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="1.5"
     />
     <circle
@@ -470,7 +470,7 @@
         cy="397.8"
         r="67.7"
         fill="url(#well)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="2"
     />
     <circle
@@ -486,7 +486,7 @@
         cy="397.8"
         r="56"
         fill="url(#well2)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="1.5"
     />
 
@@ -496,7 +496,7 @@
         cy="401.487"
         r="60.6"
         fill="url(#dpad)"
-        stroke="#7d4d06"
+        stroke="#98551a"
         stroke-width="2"
     />
     <circle
@@ -504,7 +504,7 @@
         cy="401.487"
         r="55"
         fill="none"
-        stroke="#b9780c"
+        stroke="#b87028"
         stroke-width="1"
     />
 
@@ -531,8 +531,8 @@
                    L53.495,54.604
                    L40.432,41.552
                    z"
-                fill="#4e2818"
-                stroke="#1b0b05"
+                fill="#4d130a"
+                stroke="#100101"
                 stroke-width=".9"
                 stroke-linejoin="round"
             />
@@ -563,7 +563,7 @@
                    l2.57,2.57
                    C40.776,5.563,42.599,4.822,45.026,4.347
                    z"
-                fill="#30180e"
+                fill="#260f09"
             />
             <path
                 d="M67.058,7.333
@@ -575,7 +575,7 @@
                    L67.058,7.333
                    L67.058,7.333
                    z"
-                fill="#3f2013"
+                fill="#33100a"
             />
             <path
                 d="M39.932,7.333
@@ -591,7 +591,7 @@
                    l3.602,3.625
                    C39.932,27.929,39.932,15.075,39.932,7.333
                    z"
-                fill="#27120b"
+                fill="#200c07"
             />
         </g>
         <g transform="translate(260.505 401.487)">
@@ -606,8 +606,8 @@
                    c0,0.045-0.006,0.099-0.015,0.152
                    C29.909,49.888,24.298,51.211,17.166,51.211
                    z"
-                fill="#4e2818"
-                stroke="#1b0b05"
+                fill="#4d130a"
+                stroke="#100101"
                 stroke-width=".9"
                 stroke-linejoin="round"
             />
@@ -619,7 +619,7 @@
                    l-3.6-3.62
                    C30.729,27.387,30.729,40.24,30.729,47.985
                    z"
-                fill="#582e1c"
+                fill="#5c1a0e"
             />
             <path
                 d="M30.708,48.22
@@ -634,7 +634,7 @@
                    l-2.754-2.77
                    C30.729,48.055,30.722,48.138,30.708,48.22
                    z"
-                fill="#492516"
+                fill="#44120a"
             />
             <path
                 d="M3.603,47.985
@@ -648,7 +648,7 @@
                    L3.603,47.985
                    L3.603,47.985
                    z"
-                fill="#3f2013"
+                fill="#33100a"
             />
         </g>
         <g transform="translate(277.671 326.991)">
@@ -661,8 +661,8 @@
                    s-1.417,13.057-3.226,13.057
                    H13.771
                    z"
-                fill="#4e2818"
-                stroke="#1b0b05"
+                fill="#4d130a"
+                stroke="#100101"
                 stroke-width=".9"
                 stroke-linejoin="round"
             />
@@ -674,7 +674,7 @@
                    l-3.601,3.625
                    C27.37,60.945,40.224,60.945,47.983,60.945
                    z"
-                fill="#452315"
+                fill="#40110a"
             />
             <path
                 d="M47.983,88.058
@@ -688,7 +688,7 @@
                    L47.983,88.058
                    L47.983,88.058
                    z"
-                fill="#492516"
+                fill="#44120a"
             />
             <path
                 d="M50.738,58.167
@@ -700,7 +700,7 @@
                    c0-3.831-0.368-7.442-1.032-10.188
                    C53.447,60.907,52.111,59.096,50.738,58.167
                    z"
-                fill="#582e1c"
+                fill="#5c1a0e"
             />
         </g>
         <g transform="translate(222.348 290.633)">
@@ -713,8 +713,8 @@
                    l-13.063,13.062
                    H7.34
                    z"
-                fill="#4e2818"
-                stroke="#1b0b05"
+                fill="#4d130a"
+                stroke="#100101"
                 stroke-width=".9"
                 stroke-linejoin="round"
             />
@@ -726,7 +726,7 @@
                    l2.784,2.778
                    C7.341,97.303,22.795,97.303,41.76,97.303
                    z"
-                fill="#30180e"
+                fill="#260f09"
             />
             <path
                 d="M7.34,97.303
@@ -739,7 +739,7 @@
                    l2.783-2.774
                    C2.345,124.416,2.345,97.303,7.34,97.303
                    z"
-                fill="#27120b"
+                fill="#200c07"
             />
             <path
                 d="M7.34,124.416
@@ -749,7 +749,7 @@
                    l3.603-3.62
                    C27.938,124.416,15.097,124.416,7.34,124.416
                    z"
-                fill="#432214"
+                fill="#3e1109"
             />
         </g>
     </g>
@@ -760,7 +760,7 @@
         cy="330.07"
         r="26.7"
         fill="url(#btnwell)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="2"
     />
     <circle
@@ -768,7 +768,7 @@
         cy="228.99"
         r="26.7"
         fill="url(#btnwell)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="2"
     />
     <circle
@@ -776,7 +776,7 @@
         cy="279.53"
         r="26.7"
         fill="url(#btnwell)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="2"
     />
     <circle
@@ -784,7 +784,7 @@
         cy="279.53"
         r="26.7"
         fill="url(#btnwell)"
-        stroke="#7a2e03"
+        stroke="#73160b"
         stroke-width="2"
     />
 
@@ -1020,7 +1020,7 @@
                Q97.14617306167722 -8.708741458617155 96.88268434345912 -8.204304461393402
                Q96.619195625241 -7.699867464169651 96.619195625241 -6.982056992509284
                Z"
-            fill="#ffb877"
+            fill="#fbe1b3"
             opacity=".85"
         />
         <path
@@ -1252,7 +1252,7 @@
                Q97.14617306167722 -8.708741458617155 96.88268434345912 -8.204304461393402
                Q96.619195625241 -7.699867464169651 96.619195625241 -6.982056992509284
                Z"
-            fill="#3b1a0b"
+            fill="#260f09"
         />
     </g>
     <image

@@ -2,9 +2,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="172" height="62" viewBox="473 132 172 62">
     <defs>
         <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fffbe6"/>
-            <stop offset=".5" stop-color="#ffe27d"/>
-            <stop offset="1" stop-color="#ffc42e"/>
+            <stop offset="0" stop-color="#fff0d2"/>
+            <stop offset=".5" stop-color="#f8cd88"/>
+            <stop offset="1" stop-color="#f4b961"/>
         </linearGradient>
     </defs>
     <path
@@ -19,7 +19,7 @@
            C642.557,191.964,642.553,191.96,642.55,191.957
            z"
         fill="url(#g)"
-        stroke="#fff4c4"
+        stroke="#fff1d6"
         stroke-width="1.5"
         stroke-linejoin="round"
     />

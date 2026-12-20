@@ -223,7 +223,7 @@
 
 /* ------------------------------------------------------------
  *  6. STICKS
- *     Una sola imagen con 2 estados (84 x 84 px cada uno)
+ *     Una sola imagen con 2 estados (96 x 96 px cada uno)
  *       - Izquierda : pulsado (dorado)
  *       - Derecha   : reposo  (marron)
  *     El JS los mueve con transform: translate()
@@ -238,11 +238,11 @@
 
 .xbox .stick {
     position: absolute;
-    width: 84px;
-    height: 84px;
+    width: 96px;
+    height: 96px;
     background: url("canalonn-sticks.svg") no-repeat;
-    background-size: 168px 84px;
-    background-position: -84px 0;
+    background-size: 192px 96px;
+    background-position: -96px 0;
 }
 
 .xbox .stick.pressed {
@@ -250,13 +250,13 @@
 }
 
 .xbox .stick.left {
-    left: 143.5px;
-    top: 241.8px;
+    left: 137.5px;
+    top: 235.8px;
 }
 
 .xbox .stick.right {
-    left: 431px;
-    top: 355.8px;
+    left: 425px;
+    top: 349.8px;
 }
 
 

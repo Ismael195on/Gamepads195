@@ -16,18 +16,18 @@
         </filter>
         <!-- Dorado: hombros, aros de los sticks y logo -->
         <linearGradient id="bgold" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fff1ad"/>
-            <stop offset=".45" stop-color="#f8c53b"/>
-            <stop offset="1" stop-color="#cf8a10"/>
+            <stop offset="0" stop-color="#fbe3b8"/>
+            <stop offset=".45" stop-color="#f4b961"/>
+            <stop offset="1" stop-color="#d58338"/>
         </linearGradient>
     </defs>
     <g transform="translate(15 12) scale(0.96)">
         <g
             filter="url(#glow)"
-            stroke="#ff7a1a"
+            stroke="#d58338"
             stroke-width="5"
             stroke-linejoin="round"
-            fill="#170a05"
+            fill="#100101"
         >
             <path
                 d="M228.022,0.142
@@ -112,7 +112,7 @@
                C751.767,469.114,727.093,369.984,664.368,213.96
                z"
             fill="none"
-            stroke="#ffd9a8"
+            stroke="#f4b961"
             stroke-width="1.6"
             opacity=".75"
         />
@@ -353,8 +353,8 @@
                Q196.16054175915593 -17.584958714515405 195.62849723198474 -16.56638400858283
                Q195.09645270481354 -15.547809302650256 195.09645270481354 -14.09838431179759
                Z"
-            fill="#a86a08"
-            stroke="#a86a08"
+            fill="#98551a"
+            stroke="#98551a"
             stroke-width="2"
             stroke-linejoin="round"
         />
@@ -1211,7 +1211,7 @@
                Q192.0011647939682 -6.411188989877701 191.75257989764214 -5.956719741225243
                Q191.50399500131607 -5.502250492572784 191.50399500131607 -4.8518577218055725
                Z"
-            fill="#e9a226"
+            fill="#f4b961"
             opacity=".85"
         />
     </g>

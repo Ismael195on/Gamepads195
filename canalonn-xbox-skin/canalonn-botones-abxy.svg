@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="216" height="108" viewBox="0 0 216 108">
-    <circle cx="27" cy="27" r="23.7" fill="#F3B92F"/>
+    <circle cx="27" cy="27" r="23.7" fill="#f4b961"/>
     <path
         transform="translate(13.66 40.00)"
         d="M0.8508479380767616 0.0 9.744615142617448 -25.999999999999996
@@ -20,8 +20,8 @@
            H20.274713339581584
            V-6.034143803743707
            Z"
-        fill="#2b1500"
-        stroke="#2b1500"
+        fill="#260f09"
+        stroke="#260f09"
         stroke-width="1.5"
         stroke-linejoin="round"
     />
@@ -46,7 +46,7 @@
            Z"
         fill="#39B54A"
     />
-    <circle cx="81" cy="27" r="23.7" fill="#F3B92F"/>
+    <circle cx="81" cy="27" r="23.7" fill="#f4b961"/>
     <path
         transform="translate(68.69 40.00)"
         d="M2.349455025692114 0.0
@@ -84,8 +84,8 @@
            Q13.85367669227139 -21.655091069368705 11.98304582634228 -21.655091069368705
            H7.68129243786703
            Z"
-        fill="#2b1500"
-        stroke="#2b1500"
+        fill="#260f09"
+        stroke="#260f09"
         stroke-width="1.5"
         stroke-linejoin="round"
     />
@@ -128,7 +128,7 @@
            Z"
         fill="#C1272D"
     />
-    <circle cx="135" cy="27" r="23.7" fill="#F3B92F"/>
+    <circle cx="135" cy="27" r="23.7" fill="#f4b961"/>
     <path
         transform="translate(121.81 40.00)"
         d="M0.890984083342072 0.0 11.620062132969798 -15.27052042916317
@@ -159,8 +159,8 @@
            Q11.524748240221266 -6.545764897493707 10.775807876074873 -5.446436038433305
            L7.053410185743497 0.0
            Z"
-        fill="#2b1500"
-        stroke="#2b1500"
+        fill="#260f09"
+        stroke="#260f09"
         stroke-width="1.5"
         stroke-linejoin="round"
     />
@@ -196,7 +196,7 @@
            Z"
         fill="#0071BC"
     />
-    <circle cx="189" cy="27" r="23.7" fill="#F3B92F"/>
+    <circle cx="189" cy="27" r="23.7" fill="#f4b961"/>
     <path
         transform="translate(175.94 40.00)"
         d="M10.479221093094589 0.0
@@ -214,8 +214,8 @@
            L15.792213634516568 -9.777431247378354
            V0.0
            Z"
-        fill="#2b1500"
-        stroke="#2b1500"
+        fill="#260f09"
+        stroke="#260f09"
         stroke-width="1.5"
         stroke-linejoin="round"
     />
@@ -351,7 +351,7 @@
            L15.792213634516568 -9.777431247378354
            V0.0
            Z"
-        fill="#2b1500"
+        fill="#260f09"
     />
     <metadata>
         <manifest/>
