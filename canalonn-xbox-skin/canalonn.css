@@ -25,7 +25,11 @@
     background: url("canalonn-base.svg") no-repeat center;
     width: 750px;
     height: 630px;
-    position: relative;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -375px;
+    margin-top: -315px;
 }
 
 /* Sin mando conectado: se cambia la imagen y se ocultan las piezas */
